@@ -1,11 +1,11 @@
 {
-  "version": "1.2.0",
-  "cleanVersion": "1.2.0",
-  "tag": "v1.2.0",
-  "name": "YMU v1.2.0",
-  "dateFormatted": "Oct 22, 2026",
-  "bannerId": "ymu-alert-v1-2-0-release",
-  "sha": "72389398346378578757e6fdba9693323f157af71b01c2b3284e8b26385a64d4",
-  "bodySnippet": "## [1.2.0] - 2026-10-22\n\n### Added\n\n- Full Right-to-Left (RTL) layout support, automatically mirroring interface orientation and navigation for RTL locales.\n- Complete Arabic (`ar_SA`) translation with gaming-appropriate terminology, expanding YMU to 16 supported languages.\n- Direct keyboard editing",
-  "htmlUrl": "https://github.com/NiiV3AU/YMU/releases/tag/v1.2.0"
+  "version": "1.2.1",
+  "cleanVersion": "1.2.1",
+  "tag": "v1.2.1",
+  "name": "YMU v1.2.1",
+  "dateFormatted": "Dec 30, 2026",
+  "bannerId": "ymu-alert-v1-2-1-release",
+  "sha": "f3b786e83e1c4a89a7ff67c8bfe496ae5685d69bcd28ecc0c9c2e8c18cccff50",
+  "bodySnippet": "## [1.2.1] - 2026-12-30\n\n### Changed\n\n- Moved Windows DLL injection from Python `ctypes` calls into an in-repo native 64-bit C extension (`core.win32._ymu_inject`) to isolate remote memory/thread Win32 APIs and release the GIL during injection waits.\n- Replaced PowerShell UAC prompts when editing `-",
+  "htmlUrl": "https://github.com/NiiV3AU/YMU/releases/tag/v1.2.1"
 }

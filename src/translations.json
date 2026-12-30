@@ -10,8 +10,7 @@
       "Inject": "Inject",
       "Settings": "Settings",
       "Tooltip": {
-        "Risks": "Show important warnings and information",
-        "ProjectPage": "Open the YMU project page in your browser"
+        "Risks": "Show important warnings and information"
       },
       "Mode": {
         "Legacy": "Legacy",
@@ -23,7 +22,6 @@
     "Common": {
       "Error": "Error",
       "Info": "Information",
-      "UnexpectedError": "An unexpected error occurred",
       "Restart": "Restart Now",
       "Yes": "Yes",
       "No": "No",
@@ -76,7 +74,7 @@
         "NewVersion": "A new version is ready to be downloaded.",
         "CheckFailed": "Failed to check for updates",
         "SuccessTitle": "Download Complete",
-        "SuccessMsg": "DLL successfully downloaded and verified!",
+        "SuccessMsg": "DLL downloaded. Its checksum matches the one on GitHub.",
         "FailedTitle": "Download Failed",
         "FailedMsg": "Verification failed. Please check the logs.",
         "UpdateTitle": "{0} Update",
@@ -84,12 +82,11 @@
       },
       "Help": {
         "Title": "DLL & FSL Info",
-        "DllSteps": "1. Click on [Download]\n2. Wait for the download to finish\n3. The file is in the '%LOCALAPPDATA%/YMU/dll' folder\n\nIf the file gets deleted, add an exception\nin your antivirus or disable it temporarily.",
+        "DllSteps": "1. Click on [Download]\n2. Wait for the download to finish\n3. The file is in the '%LOCALAPPDATA%/YMU/dll' folder\n\nIf your antivirus removes the file, add an exception\nfor this file only. Keep your antivirus enabled.",
         "FslSteps": "1. Download FSL (link provided in the Risks tab)\n2. Open your GTA V directory\n3. Drop the WINMM.dll in the folder\n   (filename MUST be exactly 'WINMM.dll')\n4. Disable BattlEye in the Rockstar Games Launcher\n5. Done!"
       },
       "Tooltip": {
         "Help": "Show help for DLL and FSL installation",
-        "Channel": "Select the YimMenu version to download",
         "ActiveChannel": "Active edition — change it with the Legacy/Enhanced switch in the sidebar"
       },
       "Dialog": {
@@ -99,7 +96,11 @@
       },
       "Error": {
         "RateLimited": "GitHub API rate limit reached. Please try again in {0} minutes.",
-        "FileLocked": "YimMenu.dll is currently in use by GTA V or another process. Please close GTA V and try again."
+        "FileLocked": "YimMenu.dll is currently in use by GTA V or another process. Please close GTA V and try again.",
+        "RateLimitedGeneric": "GitHub API rate limit reached. Please try again later.",
+        "SecurityError": "Security verification failed: {0}",
+        "NetworkError": "Network error while contacting GitHub. Please check your internet connection and try again.",
+        "InvalidResponse": "Received an invalid response from GitHub. Please try again later."
       }
     },
     "Inject": {
@@ -134,8 +135,6 @@
         "NoDll": "Download the {0} DLL on the Download tab first."
       },
       "Error": {
-        "NoDllSelected": "Error: No DLL selected or found for injection.",
-        "ProcessLost": "GTA V process disappeared before injection.",
         "InjectionFailed": "Injection failed. See logs for details.",
         "NoRockstarPath": "Could not find Rockstar Games installation path.",
         "CustomPathInvalid": "The custom GTA V path is not set or no longer exists.\nSet it again on the Settings tab.",
@@ -149,7 +148,7 @@
         "ModuleNotFoundTitle": "Injection Failed",
         "ModuleNotFound": "GTA V could not load the YimMenu DLL — it may be incomplete or missing a dependency.\nRe-download it on the Download page. If it keeps failing, install the latest Microsoft Visual C++ Redistributable (x64).",
         "DllMissingTitle": "DLL Not Found",
-        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exclusion, then re-download it on the Download page.",
+        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exception for this file only, then re-download it on the Download page.",
         "NotADllTitle": "Not a Valid DLL",
         "NotADll": "The selected file isn't a valid Windows DLL.\nPick the correct YimMenu DLL, or use YMU's built-in download to get the right one.",
         "BadArchTitle": "Incompatible DLL",
@@ -166,6 +165,10 @@
         "Warn": "BattlEye is active. Injecting while it runs can get your account banned and will often fail outright.\n\nThis is entirely your decision and at your own risk — disabling BattlEye in your launcher first is strongly recommended.",
         "Proceed": "Inject anyway",
         "Learn": "How to disable"
+      },
+      "DllChanged": {
+        "Title": "DLL Has Changed",
+        "Warn": "The menu DLL is no longer the file YMU downloaded. It may be damaged or was replaced by another program.\n\nIf you did not replace it yourself, download it again."
       }
     },
     "Settings": {
@@ -174,7 +177,6 @@
         "Injection": "Injection",
         "Lua": "Lua Settings",
         "Maintenance": "Maintenance",
-        "Other": "Other",
         "Paths": "Custom Paths"
       },
       "Inject": {
@@ -196,10 +198,6 @@
         "AutoReload": "Auto-reload changed scripts",
         "ListDisabled": "Disabled",
         "ListEnabled": "Enabled",
-        "Btn": {
-          "DisableAll": "Disable All",
-          "EnableAll": "Enable All"
-        },
         "Tooltip": {
           "AutoReload": "Automatically re-apply changes when Lua script files are saved",
           "Enable": "Enable selected script(s)",
@@ -272,7 +270,8 @@
         "LuaSafeModeDisabled": "{0} script(s) re-enabled.",
         "SettingWriteFailed": "Failed to save setting to settings.json.",
         "FileMissing": "File does not exist yet:\n{0}",
-        "OpenFolderFailed": "Could not open folder:\n{0}"
+        "OpenFolderFailed": "Could not open folder:\n{0}",
+        "LuaMoveFailed": "Could not move script(s):\n{0}"
       },
       "Notice": {
         "LegacyOnly": "Only available in YimMenu Legacy"
@@ -314,7 +313,6 @@
       "TabCredits": "Credits",
       "BtnWebsite": "Website",
       "BtnGitHub": "GitHub",
-      "BtnClose": "Close",
       "BtnOpenOnline": "Open Online",
       "BtnLabel": "About YMU",
       "Tooltip": "View project information, dependencies, and open-source licenses",
@@ -337,16 +335,10 @@
       "CreditsTestDesc": "Special thanks to all community members and beta testers who tested pre-release builds, verified bug fixes, and suggested improvements across game updates."
     },
     "Context": {
-      "Undo": "Undo",
-      "Redo": "Redo",
       "Cut": "Cut",
       "Copy": "Copy",
       "Paste": "Paste",
-      "Delete": "Delete",
-      "SelectAll": "Select All",
-      "Browse": "Browse...",
-      "OpenExplorer": "Show in Explorer",
-      "Clear": "Clear"
+      "OpenExplorer": "Show in Explorer"
     }
   },
   "de_DE": {
@@ -360,8 +352,7 @@
       "Inject": "Injecten",
       "Settings": "Einstellungen",
       "Tooltip": {
-        "Risks": "Wichtige Warnungen und Informationen anzeigen",
-        "ProjectPage": "YMU-Projektseite im Browser öffnen"
+        "Risks": "Wichtige Warnungen und Informationen anzeigen"
       },
       "Mode": {
         "AutoDetected": "{0} erkannt — automatisch ausgewählt.\nNutze den Schalter in der Seitenleiste, um zu wechseln.",
@@ -373,7 +364,6 @@
     "Common": {
       "Error": "Fehler",
       "Info": "Info",
-      "UnexpectedError": "Ein unerwarteter Fehler ist aufgetreten",
       "Restart": "Jetzt neustarten",
       "Yes": "Ja",
       "No": "Nein",
@@ -426,7 +416,7 @@
         "NewVersion": "Eine neue Version steht zum Download bereit.",
         "CheckFailed": "Update-Check fehlgeschlagen",
         "SuccessTitle": "Download abgeschlossen",
-        "SuccessMsg": "DLL erfolgreich heruntergeladen und verifiziert!",
+        "SuccessMsg": "DLL heruntergeladen. Die Prüfsumme stimmt mit GitHub überein.",
         "FailedTitle": "Download fehlgeschlagen",
         "FailedMsg": "Verifizierung fehlgeschlagen. Bitte Logs prüfen.",
         "UpdateTitle": "{0} Update",
@@ -434,12 +424,11 @@
       },
       "Help": {
         "Title": "Infos zu DLL & FSL",
-        "DllSteps": "1. Klicke auf [Download]\n2. Warte bis der Download fertig ist\n3. Die Datei liegt im '%LOCALAPPDATA%/YMU/dll'-Ordner\n\nFalls die Datei gelöscht wird: Füge eine Ausnahme\nzu deinem Antivirus hinzu oder deaktiviere es kurz.",
+        "DllSteps": "1. Klicke auf [Download]\n2. Warte bis der Download fertig ist\n3. Die Datei liegt im '%LOCALAPPDATA%/YMU/dll'-Ordner\n\nFalls dein Virenscanner die Datei löscht: Füge eine Ausnahme\nnur für diese Datei hinzu. Lass den Virenscanner eingeschaltet.",
         "FslSteps": "1. Lade FSL herunter (Link auf der Risiken-Seite)\n2. Öffne dein GTA V-Verzeichnis\n3. Zieh die WINMM.dll in den Ordner\n   (Dateiname MUSS genau 'WINMM.dll' sein)\n4. Deaktiviere BattlEye im Rockstar Games Launcher\n5. Fertig!"
       },
       "Tooltip": {
         "Help": "Hilfe zur DLL- und FSL-Installation anzeigen",
-        "Channel": "Wähle die YimMenu-Version zum Downloaden",
         "ActiveChannel": "Aktive Edition — wechsle sie mit dem Legacy/Enhanced-Schalter in der Seitenleiste"
       },
       "Dialog": {
@@ -449,7 +438,11 @@
       },
       "Error": {
         "RateLimited": "GitHub API-Limit erreicht. Bitte in {0} Minuten erneut versuchen.",
-        "FileLocked": "YimMenu.dll wird derzeit von GTA V oder einem anderen Prozess verwendet. Bitte schließe GTA V und versuche es erneut."
+        "FileLocked": "YimMenu.dll wird derzeit von GTA V oder einem anderen Prozess verwendet. Bitte schließe GTA V und versuche es erneut.",
+        "RateLimitedGeneric": "GitHub API-Limit erreicht. Bitte versuche es später erneut.",
+        "SecurityError": "Sicherheitsprüfung fehlgeschlagen: {0}",
+        "NetworkError": "Netzwerkfehler beim Verbinden mit GitHub. Bitte prüfe deine Internetverbindung und versuche es erneut.",
+        "InvalidResponse": "Ungültige Antwort von GitHub erhalten. Bitte versuche es später erneut."
       }
     },
     "Inject": {
@@ -484,8 +477,6 @@
         "NoDll": "Lade zuerst die {0}-DLL auf der Download-Seite herunter."
       },
       "Error": {
-        "NoDllSelected": "Fehler: Keine DLL zum Injecten ausgewählt oder gefunden.",
-        "ProcessLost": "GTA V-Prozess vor der Injection beendet.",
         "InjectionFailed": "Injection fehlgeschlagen. Siehe Logs.",
         "NoRockstarPath": "Konnte Rockstar Games-Installationspfad nicht finden.",
         "NoExeFound": "Executable nicht gefunden in '{0}'",
@@ -499,7 +490,7 @@
         "ModuleNotFoundTitle": "Injection fehlgeschlagen",
         "ModuleNotFound": "GTA V konnte die YimMenu-DLL nicht laden – sie ist möglicherweise unvollständig oder es fehlt eine Abhängigkeit.\nLade sie auf der Download-Seite erneut herunter. Wenn es weiterhin fehlschlägt, installiere das neueste Microsoft Visual C++ Redistributable (x64).",
         "DllMissingTitle": "DLL nicht gefunden",
-        "DllMissing": "Die Menü-DLL wurde auf dem Datenträger nicht gefunden.\nDein Antivirenprogramm hat sie möglicherweise unter Quarantäne gestellt – YimMenu wird häufig fälschlicherweise markiert. Füge eine Ausnahme hinzu und lade sie auf der Download-Seite erneut herunter.",
+        "DllMissing": "Die Menü-DLL wurde auf dem Datenträger nicht gefunden.\nDein Antivirenprogramm hat sie möglicherweise unter Quarantäne gestellt – YimMenu wird häufig fälschlicherweise markiert. Füge eine Ausnahme nur für diese Datei hinzu und lade sie auf der Download-Seite erneut herunter.",
         "NotADllTitle": "Keine gültige DLL",
         "NotADll": "Die ausgewählte Datei ist keine gültige Windows-DLL.\nWähle die richtige YimMenu-DLL oder nutze den integrierten Download von YMU.",
         "BadArchTitle": "Inkompatible DLL",
@@ -516,6 +507,10 @@
         "Warn": "BattlEye ist aktiv. Das Injecten bei aktiver Anti-Cheat-Software kann zum Bann führen und schlägt meist fehl.\n\nDies geschieht auf eigenes Risiko – es wird dringend empfohlen, BattlEye im Launcher zu deaktivieren.",
         "Proceed": "Trotzdem injecten",
         "Learn": "Anleitung zur Deaktivierung"
+      },
+      "DllChanged": {
+        "Title": "DLL wurde verändert",
+        "Warn": "Die Menü-DLL ist nicht mehr die Datei, die YMU heruntergeladen hat. Sie ist möglicherweise beschädigt oder wurde von einem anderen Programm ersetzt.\n\nWenn du sie nicht selbst ersetzt hast, lade sie erneut herunter."
       }
     },
     "Settings": {
@@ -524,7 +519,6 @@
         "Injection": "Injection",
         "Lua": "Lua-Einstellungen",
         "Maintenance": "Wartung",
-        "Other": "Sonstiges",
         "Paths": "Eigene Pfade"
       },
       "Inject": {
@@ -546,10 +540,6 @@
         "AutoReload": "Geänderte Skripte automatisch neu laden",
         "ListDisabled": "Deaktiviert",
         "ListEnabled": "Aktiviert",
-        "Btn": {
-          "DisableAll": "Alle deaktivieren",
-          "EnableAll": "Alle aktivieren"
-        },
         "Tooltip": {
           "AutoReload": "Änderungen automatisch übernehmen, wenn Lua-Skriptdateien gespeichert werden",
           "Enable": "Ausgewählte Skripte aktivieren",
@@ -622,7 +612,8 @@
         "LuaSafeModeDisabled": "{0} Skript(e) wieder aktiviert.",
         "SettingWriteFailed": "Einstellung konnte nicht in settings.json gespeichert werden.",
         "FileMissing": "Datei existiert noch nicht:\n{0}",
-        "OpenFolderFailed": "Ordner konnte nicht geöffnet werden:\n{0}"
+        "OpenFolderFailed": "Ordner konnte nicht geöffnet werden:\n{0}",
+        "LuaMoveFailed": "Skript(e) konnten nicht verschoben werden:\n{0}"
       },
       "Notice": {
         "LegacyOnly": "Nur in YimMenu Legacy verfügbar"
@@ -664,7 +655,6 @@
       "TabCredits": "Credits",
       "BtnWebsite": "Website",
       "BtnGitHub": "GitHub",
-      "BtnClose": "Schließen",
       "BtnOpenOnline": "Online ansehen",
       "BtnLabel": "Über YMU",
       "Tooltip": "Projektinformationen, Abhängigkeiten und Open-Source-Lizenzen anzeigen",
@@ -687,16 +677,10 @@
       "CreditsTestDesc": "Special thanks to all community members and beta testers who tested pre-release builds, verified bug fixes, and suggested improvements across game updates."
     },
     "Context": {
-      "Undo": "Rückgängig",
-      "Redo": "Wiederholen",
       "Cut": "Ausschneiden",
       "Copy": "Kopieren",
       "Paste": "Einfügen",
-      "Delete": "Löschen",
-      "SelectAll": "Alles auswählen",
-      "Browse": "Durchsuchen...",
-      "OpenExplorer": "Im Explorer anzeigen",
-      "Clear": "Leeren"
+      "OpenExplorer": "Im Explorer anzeigen"
     }
   },
   "nl_NL": {
@@ -710,8 +694,7 @@
       "Inject": "Injecteren",
       "Settings": "Instellingen",
       "Tooltip": {
-        "Risks": "Belangrijke waarschuwingen en informatie tonen",
-        "ProjectPage": "Open de YMU-projectpagina in je browser"
+        "Risks": "Belangrijke waarschuwingen en informatie tonen"
       },
       "Mode": {
         "AutoDetected": "{0} gedetecteerd — automatisch geselecteerd.\nGebruik de schakelaar in de zijbalk om te wisselen.",
@@ -723,7 +706,6 @@
     "Common": {
       "Error": "Fout",
       "Info": "Info",
-      "UnexpectedError": "Er is een onverwachte fout opgetreden",
       "Restart": "Nu herstarten",
       "Yes": "Ja",
       "No": "Nee",
@@ -776,7 +758,7 @@
         "NewVersion": "Een nieuwe versie staat klaar om te downloaden.",
         "CheckFailed": "Kon niet checken op updates",
         "SuccessTitle": "Download voltooid",
-        "SuccessMsg": "DLL succesvol gedownload en geverifieerd!",
+        "SuccessMsg": "DLL gedownload. De checksum komt overeen met die op GitHub.",
         "FailedTitle": "Download mislukt",
         "FailedMsg": "Verificatie mislukt. Check alsjeblieft de logs.",
         "UpdateTitle": "{0}-update",
@@ -784,12 +766,11 @@
       },
       "Help": {
         "Title": "DLL- en FSL-info",
-        "DllSteps": "1. Klik op [Download]\n2. Wacht tot de download klaar is\n3. Het bestand staat in de '%LOCALAPPDATA%/YMU/dll' map\n\nAls het bestand wordt verwijderd, voeg een uitzondering\ntoe in je antivirus of schakel deze tijdelijk uit.",
+        "DllSteps": "1. Klik op [Download]\n2. Wacht tot de download klaar is\n3. Het bestand staat in de '%LOCALAPPDATA%/YMU/dll' map\n\nAls je antivirus het bestand verwijdert, voeg dan alleen\nvoor dit bestand een uitzondering toe. Laat je antivirus aan staan.",
         "FslSteps": "1. Download FSL (link op de Risico's-pagina)\n2. Open je GTA V-map\n3. Zet de WINMM.dll in de map\n   (bestandsnaam MOET exact 'WINMM.dll' zijn)\n4. Schakel BattlEye uit in de Rockstar Games Launcher\n5. Klaar!"
       },
       "Tooltip": {
         "Help": "Toon hulp voor DLL en FSL installatie",
-        "Channel": "Selecteer de YimMenu versie om te downloaden",
         "ActiveChannel": "Actieve editie — wissel met de Legacy/Enhanced-schakelaar in de zijbalk"
       },
       "Dialog": {
@@ -799,7 +780,11 @@
       },
       "Error": {
         "RateLimited": "GitHub API-limiet bereikt. Probeer het over {0} minuten opnieuw.",
-        "FileLocked": "YimMenu.dll is momenteel in gebruik door GTA V of een ander proces. Sluit GTA V en probeer het opnieuw."
+        "FileLocked": "YimMenu.dll is momenteel in gebruik door GTA V of een ander proces. Sluit GTA V en probeer het opnieuw.",
+        "RateLimitedGeneric": "GitHub API-limiet bereikt. Probeer het later opnieuw.",
+        "SecurityError": "Beveiligingscontrole mislukt: {0}",
+        "NetworkError": "Netwerkfout bij het verbinden met GitHub. Controleer je internetverbinding en probeer het opnieuw.",
+        "InvalidResponse": "Ongeldig antwoord ontvangen van GitHub. Probeer het later opnieuw."
       }
     },
     "Inject": {
@@ -834,8 +819,6 @@
         "NoDll": "Download eerst de {0}-DLL op de Download-pagina."
       },
       "Error": {
-        "NoDllSelected": "Fout: Geen DLL geselecteerd of gevonden voor injectie.",
-        "ProcessLost": "GTA V proces verdween voor injectie.",
         "InjectionFailed": "Injectie mislukt. Zie logs voor details.",
         "NoRockstarPath": "Kon Rockstar Games installatiepad niet vinden.",
         "NoExeFound": "Executable niet gevonden in '{0}'",
@@ -849,7 +832,7 @@
         "ModuleNotFoundTitle": "Injection Failed",
         "ModuleNotFound": "GTA V could not load the YimMenu DLL — it may be incomplete or missing a dependency.\nRe-download it on the Download page. If it keeps failing, install the latest Microsoft Visual C++ Redistributable (x64).",
         "DllMissingTitle": "DLL Not Found",
-        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exclusion, then re-download it on the Download page.",
+        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exception for this file only, then re-download it on the Download page.",
         "NotADllTitle": "Not a Valid DLL",
         "NotADll": "The selected file isn't a valid Windows DLL.\nPick the correct YimMenu DLL, or use YMU's built-in download to get the right one.",
         "BadArchTitle": "Incompatible DLL",
@@ -866,6 +849,10 @@
         "Warn": "BattlEye is actief. Injecteren terwijl het draait kan ertoe leiden dat je account verbannen wordt en zal vaak direct mislukken.\n\nDit is geheel jouw beslissing en op eigen risico — het vooraf uitschakelen van BattlEye in je launcher wordt sterk aanbevolen.",
         "Proceed": "Toch injecteren",
         "Learn": "Hoe uit te schakelen"
+      },
+      "DllChanged": {
+        "Title": "DLL is gewijzigd",
+        "Warn": "De menu-DLL is niet meer het bestand dat YMU heeft gedownload. Het bestand is mogelijk beschadigd of door een ander programma vervangen.\n\nAls je het niet zelf hebt vervangen, download het dan opnieuw."
       }
     },
     "Settings": {
@@ -873,7 +860,6 @@
         "Appearance": "Uiterlijk",
         "Injection": "Injectie",
         "Lua": "Lua-instellingen",
-        "Other": "Overig",
         "Paths": "Aangepaste paden",
         "Maintenance": "Onderhoud"
       },
@@ -904,11 +890,7 @@
           "DisableAll": "Schakel alle scripts tegelijk uit (Safe Mode)",
           "EnableAll": "Schakel alle uitgeschakelde scripts weer in"
         },
-        "NoScriptsDir": "Nog geen {0}-map gevonden.\nInjecteer het één keer om hem aan te maken.",
-        "Btn": {
-          "DisableAll": "Alles uitschakelen",
-          "EnableAll": "Alles inschakelen"
-        }
+        "NoScriptsDir": "Nog geen {0}-map gevonden.\nInjecteer het één keer om hem aan te maken."
       },
       "Other": {
         "DebugConsole": "Externe debug-console inschakelen",
@@ -972,7 +954,8 @@
         "LuaSafeModeDisabled": "{0} script(s) opnieuw ingeschakeld.",
         "SettingWriteFailed": "Failed to save setting to settings.json.",
         "FileMissing": "File does not exist yet:\n{0}",
-        "OpenFolderFailed": "Could not open folder:\n{0}"
+        "OpenFolderFailed": "Could not open folder:\n{0}",
+        "LuaMoveFailed": "Kan script(s) niet verplaatsen:\n{0}"
       },
       "Paths": {
         "AutoDetect": "Automatisch gedetecteerd",
@@ -1014,7 +997,6 @@
       "TabCredits": "Credits",
       "BtnWebsite": "Website",
       "BtnGitHub": "GitHub",
-      "BtnClose": "Sluiten",
       "BtnOpenOnline": "Open Online",
       "BtnLabel": "Over YMU",
       "Tooltip": "Bekijk projectinformatie, afhankelijkheden en open-sourcelicenties",
@@ -1037,16 +1019,10 @@
       "CreditsTestDesc": "Special thanks to all community members and beta testers who tested pre-release builds, verified bug fixes, and suggested improvements across game updates."
     },
     "Context": {
-      "Undo": "Ongedaan maken",
-      "Redo": "Opnieuw",
       "Cut": "Knippen",
       "Copy": "Kopiëren",
       "Paste": "Plakken",
-      "Delete": "Verwijderen",
-      "SelectAll": "Alles selecteren",
-      "Browse": "Bladeren...",
-      "OpenExplorer": "In Verkenner tonen",
-      "Clear": "Wissen"
+      "OpenExplorer": "In Verkenner tonen"
     }
   },
   "fr_FR": {
@@ -1060,8 +1036,7 @@
       "Inject": "Injecter",
       "Settings": "Paramètres",
       "Tooltip": {
-        "Risks": "Afficher les avertissements et informations importants",
-        "ProjectPage": "Ouvrir la page du projet YMU dans le navigateur"
+        "Risks": "Afficher les avertissements et informations importants"
       },
       "Mode": {
         "AutoDetected": "{0} détecté — sélectionné automatiquement.\nUtilise le sélecteur dans la barre latérale pour changer.",
@@ -1073,7 +1048,6 @@
     "Common": {
       "Error": "Erreur",
       "Info": "Info",
-      "UnexpectedError": "Une erreur inattendue est survenue",
       "Restart": "Redémarrer maintenant",
       "Yes": "Oui",
       "No": "Non",
@@ -1126,7 +1100,7 @@
         "NewVersion": "Une nouvelle version est prête à être téléchargée.",
         "CheckFailed": "Échec de la recherche de mises à jour",
         "SuccessTitle": "Téléchargement Terminé",
-        "SuccessMsg": "DLL téléchargée et vérifiée avec succès !",
+        "SuccessMsg": "DLL téléchargée. Sa somme de contrôle correspond à celle de GitHub.",
         "FailedTitle": "Échec du Téléchargement",
         "FailedMsg": "Échec de la vérification. Vérifie les logs.",
         "UpdateTitle": "Mise à jour {0}",
@@ -1134,12 +1108,11 @@
       },
       "Help": {
         "Title": "Infos DLL & FSL",
-        "DllSteps": "1. Clique sur [Télécharger]\n2. Attends la fin du téléchargement\n3. Le fichier est dans le dossier '%LOCALAPPDATA%/YMU/dll'\n\nSi le fichier est supprimé, ajoute une exception\ndans ton antivirus ou désactive-le temporairement.",
+        "DllSteps": "1. Clique sur [Télécharger]\n2. Attends la fin du téléchargement\n3. Le fichier est dans le dossier '%LOCALAPPDATA%/YMU/dll'\n\nSi ton antivirus supprime le fichier, ajoute une exception\nuniquement pour ce fichier. Laisse ton antivirus activé.",
         "FslSteps": "1. Télécharge FSL (lien sur la page Risques)\n2. Ouvre ton répertoire GTA V\n3. Place le fichier WINMM.dll dans le dossier\n   (le nom DOIT être exactement 'WINMM.dll')\n4. Désactive BattlEye dans le Rockstar Games Launcher\n5. Terminé !"
       },
       "Tooltip": {
         "Help": "Afficher l'aide pour l'installation DLL et FSL",
-        "Channel": "Sélectionne la version YimMenu à télécharger",
         "ActiveChannel": "Édition active — change-la avec le sélecteur Legacy/Enhanced dans la barre latérale"
       },
       "Dialog": {
@@ -1149,7 +1122,11 @@
       },
       "Error": {
         "RateLimited": "Limite de l'API GitHub atteinte. Réessaie dans {0} minutes.",
-        "FileLocked": "YimMenu.dll est actuellement utilisé par GTA V ou un autre processus. Ferme GTA V et réessaie."
+        "FileLocked": "YimMenu.dll est actuellement utilisé par GTA V ou un autre processus. Ferme GTA V et réessaie.",
+        "RateLimitedGeneric": "Limite de l'API GitHub atteinte. Réessaie plus tard.",
+        "SecurityError": "Échec de la vérification de sécurité : {0}",
+        "NetworkError": "Erreur réseau lors de la connexion à GitHub. Vérifie ta connexion Internet et réessaie.",
+        "InvalidResponse": "Réponse invalide reçue de GitHub. Réessaie plus tard."
       }
     },
     "Inject": {
@@ -1184,8 +1161,6 @@
         "NoDll": "Télécharge d'abord la DLL {0} sur la page Télécharger."
       },
       "Error": {
-        "NoDllSelected": "Erreur : Aucune DLL sélectionnée ou trouvée pour l'injection.",
-        "ProcessLost": "Le processus GTA V a disparu avant l'injection.",
         "InjectionFailed": "Échec de l'injection. Vérifie les logs pour plus de détails.",
         "NoRockstarPath": "Impossible de trouver le chemin d'installation Rockstar Games.",
         "NoExeFound": "Exécutable non trouvé à '{0}'",
@@ -1199,7 +1174,7 @@
         "ModuleNotFoundTitle": "Injection Failed",
         "ModuleNotFound": "GTA V could not load the YimMenu DLL — it may be incomplete or missing a dependency.\nRe-download it on the Download page. If it keeps failing, install the latest Microsoft Visual C++ Redistributable (x64).",
         "DllMissingTitle": "DLL Not Found",
-        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exclusion, then re-download it on the Download page.",
+        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exception for this file only, then re-download it on the Download page.",
         "NotADllTitle": "Not a Valid DLL",
         "NotADll": "The selected file isn't a valid Windows DLL.\nPick the correct YimMenu DLL, or use YMU's built-in download to get the right one.",
         "BadArchTitle": "Incompatible DLL",
@@ -1216,6 +1191,10 @@
         "Warn": "BattlEye est actif. Injecter pendant qu'il fonctionne peut faire bannir ton compte et échouera très probablement.\n\nC'est entièrement ta décision et à tes propres risques — désactiver d'abord BattlEye dans ton launcher est vivement recommandé.",
         "Proceed": "Injecter quand même",
         "Learn": "Comment désactiver"
+      },
+      "DllChanged": {
+        "Title": "La DLL a été modifiée",
+        "Warn": "La DLL du menu n'est plus le fichier téléchargé par YMU. Elle est peut-être endommagée ou a été remplacée par un autre programme.\n\nSi vous ne l'avez pas remplacée vous-même, téléchargez-la à nouveau."
       }
     },
     "Settings": {
@@ -1223,7 +1202,6 @@
         "Appearance": "Apparence",
         "Injection": "Injection",
         "Lua": "Paramètres Lua",
-        "Other": "Autre",
         "Paths": "Chemins personnalisés",
         "Maintenance": "Maintenance"
       },
@@ -1254,11 +1232,7 @@
           "DisableAll": "Désactiver tous les scripts en même temps (Safe Mode)",
           "EnableAll": "Réactiver tous les scripts désactivés"
         },
-        "NoScriptsDir": "Aucun dossier {0} trouvé pour l'instant.\nInjecte-le une fois pour le créer.",
-        "Btn": {
-          "DisableAll": "Tout désactiver",
-          "EnableAll": "Tout activer"
-        }
+        "NoScriptsDir": "Aucun dossier {0} trouvé pour l'instant.\nInjecte-le une fois pour le créer."
       },
       "Other": {
         "DebugConsole": "Activer la Console de Debug Externe",
@@ -1322,7 +1296,8 @@
         "LuaSafeModeDisabled": "{0} script(s) réactivé(s).",
         "SettingWriteFailed": "Failed to save setting to settings.json.",
         "FileMissing": "File does not exist yet:\n{0}",
-        "OpenFolderFailed": "Could not open folder:\n{0}"
+        "OpenFolderFailed": "Could not open folder:\n{0}",
+        "LuaMoveFailed": "Impossible de déplacer le(s) script(s) :\n{0}"
       },
       "Paths": {
         "AutoDetect": "Détecté automatiquement",
@@ -1364,7 +1339,6 @@
       "TabCredits": "Crédits",
       "BtnWebsite": "Site Web",
       "BtnGitHub": "GitHub",
-      "BtnClose": "Fermer",
       "BtnOpenOnline": "Open Online",
       "BtnLabel": "À propos de YMU",
       "Tooltip": "Afficher les informations sur le projet, les dépendances et les licences open source",
@@ -1387,16 +1361,10 @@
       "CreditsTestDesc": "Special thanks to all community members and beta testers who tested pre-release builds, verified bug fixes, and suggested improvements across game updates."
     },
     "Context": {
-      "Undo": "Annuler",
-      "Redo": "Rétablir",
       "Cut": "Couper",
       "Copy": "Copier",
       "Paste": "Coller",
-      "Delete": "Supprimer",
-      "SelectAll": "Tout sélectionner",
-      "Browse": "Parcourir...",
-      "OpenExplorer": "Afficher dans l'Explorateur",
-      "Clear": "Effacer"
+      "OpenExplorer": "Afficher dans l'Explorateur"
     }
   },
   "es_ES": {
@@ -1410,8 +1378,7 @@
       "Inject": "Inyectar",
       "Settings": "Ajustes",
       "Tooltip": {
-        "Risks": "Mostrar advertencias e información importante",
-        "ProjectPage": "Abrir la página del proyecto YMU en el navegador"
+        "Risks": "Mostrar advertencias e información importante"
       },
       "Mode": {
         "AutoDetected": "{0} detectado — seleccionado automáticamente.\nUsa el interruptor de la barra lateral para cambiar.",
@@ -1423,7 +1390,6 @@
     "Common": {
       "Error": "Error",
       "Info": "Info",
-      "UnexpectedError": "Ocurrió un error inesperado",
       "Restart": "Reiniciar ahora",
       "Yes": "Sí",
       "No": "No",
@@ -1476,7 +1442,7 @@
         "NewVersion": "Una nueva versión está lista para descargar.",
         "CheckFailed": "Fallo al buscar actualizaciones",
         "SuccessTitle": "Descarga Completa",
-        "SuccessMsg": "¡DLL descargada y verificada correctamente!",
+        "SuccessMsg": "DLL descargada. Su suma de comprobación coincide con la de GitHub.",
         "FailedTitle": "Descarga Fallida",
         "FailedMsg": "Error de verificación. Revisa los logs.",
         "UpdateTitle": "Actualización {0}",
@@ -1484,12 +1450,11 @@
       },
       "Help": {
         "Title": "Info DLL y FSL",
-        "DllSteps": "1. Haz clic en [Descargar]\n2. Espera a que termine la descarga\n3. El archivo está en la carpeta '%LOCALAPPDATA%/YMU/dll'\n\nSi el archivo se borra, añade una excepción\nen tu antivirus o desactívalo temporalmente.",
+        "DllSteps": "1. Haz clic en [Descargar]\n2. Espera a que termine la descarga\n3. El archivo está en la carpeta '%LOCALAPPDATA%/YMU/dll'\n\nSi tu antivirus borra el archivo, añade una excepción\nsolo para este archivo. Mantén el antivirus activado.",
         "FslSteps": "1. Descarga FSL (enlace en la pestaña Riesgos)\n2. Abre tu directorio de GTA V\n3. Pon el archivo WINMM.dll en la carpeta\n   (el nombre de archivo DEBE ser exactamente 'WINMM.dll')\n4. Desactiva BattlEye en Rockstar Games Launcher\n5. ¡Listo!"
       },
       "Tooltip": {
         "Help": "Mostrar ayuda para la instalación de DLL y FSL",
-        "Channel": "Selecciona la versión de YimMenu a descargar",
         "ActiveChannel": "Edición activa — cámbiala con el interruptor Legacy/Enhanced en la barra lateral"
       },
       "Dialog": {
@@ -1499,7 +1464,11 @@
       },
       "Error": {
         "RateLimited": "Límite de la API de GitHub alcanzado. Inténtalo de nuevo en {0} minutos.",
-        "FileLocked": "YimMenu.dll está actualmente en uso por GTA V u otro proceso. Cierra GTA V e inténtalo de nuevo."
+        "FileLocked": "YimMenu.dll está actualmente en uso por GTA V u otro proceso. Cierra GTA V e inténtalo de nuevo.",
+        "RateLimitedGeneric": "Límite de la API de GitHub alcanzado. Inténtalo de nuevo más tarde.",
+        "SecurityError": "Error en la verificación de seguridad: {0}",
+        "NetworkError": "Error de red al conectar con GitHub. Comprueba tu conexión a Internet e inténtalo de nuevo.",
+        "InvalidResponse": "Se recibió una respuesta no válida de GitHub. Inténtalo de nuevo más tarde."
       }
     },
     "Inject": {
@@ -1534,8 +1503,6 @@
         "NoDll": "Descarga primero la DLL {0} en la pestaña Descargar."
       },
       "Error": {
-        "NoDllSelected": "Error: No se ha seleccionado ni encontrado ninguna DLL para la inyección.",
-        "ProcessLost": "El proceso de GTA V desapareció antes de la inyección.",
         "InjectionFailed": "Fallo en la inyección. Revisa los logs para más detalles.",
         "NoRockstarPath": "No se pudo encontrar la ruta de instalación de Rockstar Games.",
         "NoExeFound": "Ejecutable no encontrado en '{0}'",
@@ -1549,7 +1516,7 @@
         "ModuleNotFoundTitle": "Injection Failed",
         "ModuleNotFound": "GTA V could not load the YimMenu DLL — it may be incomplete or missing a dependency.\nRe-download it on the Download page. If it keeps failing, install the latest Microsoft Visual C++ Redistributable (x64).",
         "DllMissingTitle": "DLL Not Found",
-        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exclusion, then re-download it on the Download page.",
+        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exception for this file only, then re-download it on the Download page.",
         "NotADllTitle": "Not a Valid DLL",
         "NotADll": "The selected file isn't a valid Windows DLL.\nPick the correct YimMenu DLL, or use YMU's built-in download to get the right one.",
         "BadArchTitle": "Incompatible DLL",
@@ -1566,6 +1533,10 @@
         "Warn": "BattlEye está activo. Inyectar mientras se ejecuta puede hacer que baneen tu cuenta y a menudo fallará por completo.\n\nEsta decisión es enteramente tuya y bajo tu propio riesgo — se recomienda encarecidamente desactivar primero BattlEye en tu launcher.",
         "Proceed": "Inyectar de todos modos",
         "Learn": "Cómo desactivar"
+      },
+      "DllChanged": {
+        "Title": "La DLL ha cambiado",
+        "Warn": "La DLL del menú ya no es el archivo que descargó YMU. Puede estar dañada o haber sido reemplazada por otro programa.\n\nSi no la reemplazaste tú, descárgala de nuevo."
       }
     },
     "Settings": {
@@ -1573,7 +1544,6 @@
         "Appearance": "Apariencia",
         "Injection": "Inyección",
         "Lua": "Ajustes Lua",
-        "Other": "Otros",
         "Paths": "Rutas personalizadas",
         "Maintenance": "Mantenimiento"
       },
@@ -1604,11 +1574,7 @@
           "DisableAll": "Desactivar todos los scripts a la vez (Safe Mode)",
           "EnableAll": "Volver a activar todos los scripts desactivados"
         },
-        "NoScriptsDir": "Aún no se encontró la carpeta {0}.\nInyéctalo una vez para crearla.",
-        "Btn": {
-          "DisableAll": "Desactivar todo",
-          "EnableAll": "Activar todo"
-        }
+        "NoScriptsDir": "Aún no se encontró la carpeta {0}.\nInyéctalo una vez para crearla."
       },
       "Other": {
         "DebugConsole": "Activar Consola de Depuración Externa",
@@ -1672,7 +1638,8 @@
         "LuaSafeModeDisabled": "{0} script(s) reactivado(s).",
         "SettingWriteFailed": "Failed to save setting to settings.json.",
         "FileMissing": "File does not exist yet:\n{0}",
-        "OpenFolderFailed": "Could not open folder:\n{0}"
+        "OpenFolderFailed": "Could not open folder:\n{0}",
+        "LuaMoveFailed": "No se pudieron mover los scripts:\n{0}"
       },
       "Paths": {
         "AutoDetect": "Detectado automáticamente",
@@ -1714,7 +1681,6 @@
       "TabCredits": "Créditos",
       "BtnWebsite": "Sitio web",
       "BtnGitHub": "GitHub",
-      "BtnClose": "Cerrar",
       "BtnOpenOnline": "Open Online",
       "BtnLabel": "Acerca de YMU",
       "Tooltip": "Ver información del proyecto, dependencias y licencias de código abierto",
@@ -1737,16 +1703,10 @@
       "CreditsTestDesc": "Special thanks to all community members and beta testers who tested pre-release builds, verified bug fixes, and suggested improvements across game updates."
     },
     "Context": {
-      "Undo": "Deshacer",
-      "Redo": "Rehacer",
       "Cut": "Cortar",
       "Copy": "Copiar",
       "Paste": "Pegar",
-      "Delete": "Eliminar",
-      "SelectAll": "Seleccionar todo",
-      "Browse": "Examinar...",
-      "OpenExplorer": "Mostrar en el Explorador",
-      "Clear": "Borrar"
+      "OpenExplorer": "Mostrar en el Explorador"
     }
   },
   "pt_BR": {
@@ -1760,8 +1720,7 @@
       "Inject": "Injetar",
       "Settings": "Configurações",
       "Tooltip": {
-        "Risks": "Exibir avisos e informações importantes",
-        "ProjectPage": "Abrir a página do projeto YMU no navegador"
+        "Risks": "Exibir avisos e informações importantes"
       },
       "Mode": {
         "AutoDetected": "{0} detectado — selecionado automaticamente.\nUse o botão na barra lateral para trocar.",
@@ -1773,7 +1732,6 @@
     "Common": {
       "Error": "Erro",
       "Info": "Informação",
-      "UnexpectedError": "Ocorreu um erro inesperado",
       "Restart": "Reiniciar agora",
       "Yes": "Sim",
       "No": "Não",
@@ -1826,7 +1784,7 @@
         "NewVersion": "Uma nova versão está pronta para download.",
         "CheckFailed": "Falha ao verificar atualizações",
         "SuccessTitle": "Download Concluído",
-        "SuccessMsg": "DLL baixada e verificada com sucesso!",
+        "SuccessMsg": "DLL baixada. O checksum corresponde ao do GitHub.",
         "FailedTitle": "Falha no Download",
         "FailedMsg": "Falha na verificação. Por favor, verifique os logs.",
         "UpdateTitle": "Update do {0}",
@@ -1834,12 +1792,11 @@
       },
       "Help": {
         "Title": "Info sobre DLL e FSL",
-        "DllSteps": "1. Clique em [Baixar]\n2. Aguarde o download terminar\n3. O arquivo está na pasta '%LOCALAPPDATA%/YMU/dll'\n\nSe o arquivo for deletado, adicione uma exceção\nno seu antivírus ou desative-o temporariamente.",
+        "DllSteps": "1. Clique em [Baixar]\n2. Aguarde o download terminar\n3. O arquivo está na pasta '%LOCALAPPDATA%/YMU/dll'\n\nSe o antivírus remover o arquivo, adicione uma exceção\nsomente para este arquivo. Mantenha o antivírus ativado.",
         "FslSteps": "1. Baixe o FSL (link na aba Riscos)\n2. Abra o diretório do seu GTA V\n3. Coloque a WINMM.dll na pasta\n   (o nome do arquivo DEVE ser exatamente 'WINMM.dll')\n4. Desative o BattlEye no Rockstar Games Launcher\n5. Pronto!"
       },
       "Tooltip": {
         "Help": "Mostrar ajuda para instalação da DLL e FSL",
-        "Channel": "Selecione a versão do YimMenu para baixar",
         "ActiveChannel": "Edição ativa — troque com o botão Legacy/Enhanced na barra lateral"
       },
       "Dialog": {
@@ -1849,7 +1806,11 @@
       },
       "Error": {
         "RateLimited": "Limite de taxa da API do GitHub atingido. Tente novamente em {0} minutos.",
-        "FileLocked": "YimMenu.dll está atualmente em uso pelo GTA V ou outro processo. Feche o GTA V e tente novamente."
+        "FileLocked": "YimMenu.dll está atualmente em uso pelo GTA V ou outro processo. Feche o GTA V e tente novamente.",
+        "RateLimitedGeneric": "Limite de taxa da API do GitHub atingido. Tente novamente mais tarde.",
+        "SecurityError": "Falha na verificação de segurança: {0}",
+        "NetworkError": "Erro de rede ao conectar ao GitHub. Verifique sua conexão com a internet e tente novamente.",
+        "InvalidResponse": "Resposta inválida recebida do GitHub. Tente novamente mais tarde."
       }
     },
     "Inject": {
@@ -1884,8 +1845,6 @@
         "NoDll": "Baixe primeiro a DLL {0} na aba Download."
       },
       "Error": {
-        "NoDllSelected": "Erro: Nenhuma DLL selecionada ou encontrada para injeção.",
-        "ProcessLost": "O processo do GTA V desapareceu antes da injeção.",
         "InjectionFailed": "Falha na injeção. Verifique os logs para detalhes.",
         "NoRockstarPath": "Não foi possível encontrar o caminho de instalação da Rockstar Games.",
         "NoExeFound": "Executável não encontrado em '{0}'",
@@ -1899,7 +1858,7 @@
         "ModuleNotFoundTitle": "Injection Failed",
         "ModuleNotFound": "GTA V could not load the YimMenu DLL — it may be incomplete or missing a dependency.\nRe-download it on the Download page. If it keeps failing, install the latest Microsoft Visual C++ Redistributable (x64).",
         "DllMissingTitle": "DLL Not Found",
-        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exclusion, then re-download it on the Download page.",
+        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exception for this file only, then re-download it on the Download page.",
         "NotADllTitle": "Not a Valid DLL",
         "NotADll": "The selected file isn't a valid Windows DLL.\nPick the correct YimMenu DLL, or use YMU's built-in download to get the right one.",
         "BadArchTitle": "Incompatible DLL",
@@ -1916,6 +1875,10 @@
         "Warn": "O BattlEye está ativo. Injetar enquanto ele estiver em execução pode resultar no banimento da sua conta e frequentemente falhará por completo.\n\nEsta é uma decisão inteiramente sua e por sua conta e risco — é altamente recomendável desativar o BattlEye no seu launcher primeiro.",
         "Proceed": "Injetar mesmo assim",
         "Learn": "Como desativar"
+      },
+      "DllChanged": {
+        "Title": "A DLL foi alterada",
+        "Warn": "A DLL do menu não é mais o arquivo que o YMU baixou. Ela pode estar danificada ou ter sido substituída por outro programa.\n\nSe você não a substituiu, baixe-a novamente."
       }
     },
     "Settings": {
@@ -1923,7 +1886,6 @@
         "Appearance": "Aparência",
         "Injection": "Injeção",
         "Lua": "Configurações Lua",
-        "Other": "Outros",
         "Paths": "Caminhos personalizados",
         "Maintenance": "Manutenção"
       },
@@ -1954,11 +1916,7 @@
           "DisableAll": "Desativar todos os scripts de uma vez (Safe Mode)",
           "EnableAll": "Reativar todos os scripts desativados"
         },
-        "NoScriptsDir": "Nenhuma pasta {0} encontrada ainda.\nInjete uma vez para criá-la.",
-        "Btn": {
-          "DisableAll": "Desativar tudo",
-          "EnableAll": "Ativar tudo"
-        }
+        "NoScriptsDir": "Nenhuma pasta {0} encontrada ainda.\nInjete uma vez para criá-la."
       },
       "Other": {
         "DebugConsole": "Ativar Console de Debug Externo",
@@ -2022,7 +1980,8 @@
         "LuaSafeModeDisabled": "{0} script(s) reativado(s).",
         "SettingWriteFailed": "Failed to save setting to settings.json.",
         "FileMissing": "File does not exist yet:\n{0}",
-        "OpenFolderFailed": "Could not open folder:\n{0}"
+        "OpenFolderFailed": "Could not open folder:\n{0}",
+        "LuaMoveFailed": "Não foi possível mover o(s) script(s):\n{0}"
       },
       "Paths": {
         "AutoDetect": "Detectado automaticamente",
@@ -2064,7 +2023,6 @@
       "TabCredits": "Créditos",
       "BtnWebsite": "Site",
       "BtnGitHub": "GitHub",
-      "BtnClose": "Fechar",
       "BtnOpenOnline": "Open Online",
       "BtnLabel": "Sobre o YMU",
       "Tooltip": "Ver informações do projeto, dependências e licenças de código aberto",
@@ -2087,16 +2045,10 @@
       "CreditsTestDesc": "Special thanks to all community members and beta testers who tested pre-release builds, verified bug fixes, and suggested improvements across game updates."
     },
     "Context": {
-      "Undo": "Desfazer",
-      "Redo": "Refazer",
       "Cut": "Recortar",
       "Copy": "Copiar",
       "Paste": "Colar",
-      "Delete": "Excluir",
-      "SelectAll": "Selecionar tudo",
-      "Browse": "Procurar...",
-      "OpenExplorer": "Mostrar no Explorador",
-      "Clear": "Limpar"
+      "OpenExplorer": "Mostrar no Explorador"
     }
   },
   "pl_PL": {
@@ -2110,8 +2062,7 @@
       "Inject": "Inject",
       "Settings": "Ustawienia",
       "Tooltip": {
-        "Risks": "Pokaż ważne ostrzeżenia i informacje",
-        "ProjectPage": "Otwórz stronę projektu YMU w przeglądarce"
+        "Risks": "Pokaż ważne ostrzeżenia i informacje"
       },
       "Mode": {
         "AutoDetected": "Wykryto {0} — wybrano automatycznie.\nUżyj przełącznika na pasku bocznym, aby zmienić.",
@@ -2123,7 +2074,6 @@
     "Common": {
       "Error": "Błąd",
       "Info": "Informacja",
-      "UnexpectedError": "Wystąpił nieoczekiwany błąd",
       "Restart": "Zrestartuj teraz",
       "Yes": "Tak",
       "No": "Nie",
@@ -2176,7 +2126,7 @@
         "NewVersion": "Nowa wersja jest gotowa do pobrania.",
         "CheckFailed": "Nie udało się sprawdzić aktualizacji",
         "SuccessTitle": "Pobieranie zakończone",
-        "SuccessMsg": "DLL pobrana i zweryfikowana pomyślnie!",
+        "SuccessMsg": "DLL pobrana. Suma kontrolna zgadza się z tą na GitHubie.",
         "FailedTitle": "Pobieranie nieudane",
         "FailedMsg": "Weryfikacja nieudana. Sprawdź logi.",
         "UpdateTitle": "Aktualizacja {0}",
@@ -2184,12 +2134,11 @@
       },
       "Help": {
         "Title": "Info o DLL i FSL",
-        "DllSteps": "1. Kliknij [Pobierz]\n2. Poczekaj na zakończenie pobierania\n3. Plik znajduje się w folderze '%LOCALAPPDATA%/YMU/dll'\n\nJeśli plik zostanie usunięty, dodaj wyjątek\nw antywirusie lub wyłącz go tymczasowo.",
+        "DllSteps": "1. Kliknij [Pobierz]\n2. Poczekaj na zakończenie pobierania\n3. Plik znajduje się w folderze '%LOCALAPPDATA%/YMU/dll'\n\nJeśli antywirus usunie plik, dodaj wyjątek\ntylko dla tego pliku. Nie wyłączaj antywirusa.",
         "FslSteps": "1. Pobierz FSL (link w zakładce Ryzyko)\n2. Otwórz katalog GTA V\n3. Umieść WINMM.dll w tym folderze\n   (nazwa MUSI być dokładnie 'WINMM.dll')\n4. Wyłącz BattlEye w Rockstar Games Launcher\n5. Gotowe!"
       },
       "Tooltip": {
         "Help": "Pokaż pomoc dotyczącą instalacji DLL i FSL",
-        "Channel": "Wybierz wersję YimMenu do pobrania",
         "ActiveChannel": "Aktywna edycja — zmień ją przełącznikiem Legacy/Enhanced na pasku bocznym"
       },
       "Dialog": {
@@ -2199,7 +2148,11 @@
       },
       "Error": {
         "RateLimited": "Osiągnięto limit zapytań API GitHub. Spróbuj ponownie za {0} minut.",
-        "FileLocked": "Plik YimMenu.dll jest obecnie używany przez GTA V lub inny proces. Zamknij GTA V i spróbuj ponownie."
+        "FileLocked": "Plik YimMenu.dll jest obecnie używany przez GTA V lub inny proces. Zamknij GTA V i spróbuj ponownie.",
+        "RateLimitedGeneric": "Osiągnięto limit zapytań API GitHub. Spróbuj ponownie później.",
+        "SecurityError": "Weryfikacja zabezpieczeń nie powiodła się: {0}",
+        "NetworkError": "Błąd sieci podczas łączenia z GitHub. Sprawdź połączenie z internetem i spróbuj ponownie.",
+        "InvalidResponse": "Otrzymano nieprawidłową odpowiedź z GitHub. Spróbuj ponownie później."
       }
     },
     "Inject": {
@@ -2234,8 +2187,6 @@
         "NoDll": "Najpierw pobierz DLL {0} w zakładce Pobierz."
       },
       "Error": {
-        "NoDllSelected": "Błąd: Nie wybrano lub nie znaleziono DLL.",
-        "ProcessLost": "Proces GTA V zniknął przed wstrzyknięciem.",
         "InjectionFailed": "Wstrzykiwanie nieudane. Zobacz logi.",
         "NoRockstarPath": "Nie znaleziono ścieżki instalacji Rockstar Games.",
         "NoExeFound": "Nie znaleziono pliku wykonywalnego w '{0}'",
@@ -2249,7 +2200,7 @@
         "ModuleNotFoundTitle": "Injection Failed",
         "ModuleNotFound": "GTA V could not load the YimMenu DLL — it may be incomplete or missing a dependency.\nRe-download it on the Download page. If it keeps failing, install the latest Microsoft Visual C++ Redistributable (x64).",
         "DllMissingTitle": "DLL Not Found",
-        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exclusion, then re-download it on the Download page.",
+        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exception for this file only, then re-download it on the Download page.",
         "NotADllTitle": "Not a Valid DLL",
         "NotADll": "The selected file isn't a valid Windows DLL.\nPick the correct YimMenu DLL, or use YMU's built-in download to get the right one.",
         "BadArchTitle": "Incompatible DLL",
@@ -2266,6 +2217,10 @@
         "Warn": "BattlEye jest aktywny. Injectowanie podczas jego działania może doprowadzić do bana konta i często kończy się całkowitym niepowodzeniem.\n\nJest to wyłącznie twoja decyzja i robisz to na własne ryzyko — zdecydowanie zaleca się wcześniejsze wyłączenie BattlEye w launcherze.",
         "Proceed": "Zainjectuj mimo to",
         "Learn": "Jak wyłączyć"
+      },
+      "DllChanged": {
+        "Title": "Plik DLL został zmieniony",
+        "Warn": "Plik DLL menu nie jest już plikiem pobranym przez YMU. Może być uszkodzony lub został podmieniony przez inny program.\n\nJeśli nie podmieniono go celowo, pobierz go ponownie."
       }
     },
     "Settings": {
@@ -2273,7 +2228,6 @@
         "Appearance": "Wygląd",
         "Injection": "Inject",
         "Lua": "Ustawienia Lua",
-        "Other": "Inne",
         "Paths": "Własne ścieżki",
         "Maintenance": "Konserwacja"
       },
@@ -2304,11 +2258,7 @@
           "DisableAll": "Wyłącz wszystkie skrypty naraz (Tryb bezpieczny)",
           "EnableAll": "Włącz ponownie wszystkie wyłączone skrypty"
         },
-        "NoScriptsDir": "Nie znaleziono jeszcze folderu {0}.\nZainjectuj raz, aby go utworzyć.",
-        "Btn": {
-          "DisableAll": "Wyłącz wszystko",
-          "EnableAll": "Włącz wszystko"
-        }
+        "NoScriptsDir": "Nie znaleziono jeszcze folderu {0}.\nZainjectuj raz, aby go utworzyć."
       },
       "Other": {
         "DebugConsole": "Włącz zewnętrzną konsolę debug",
@@ -2372,7 +2322,8 @@
         "LuaSafeModeDisabled": "{0} skrypt(ów) ponownie włączono.",
         "SettingWriteFailed": "Failed to save setting to settings.json.",
         "FileMissing": "File does not exist yet:\n{0}",
-        "OpenFolderFailed": "Could not open folder:\n{0}"
+        "OpenFolderFailed": "Could not open folder:\n{0}",
+        "LuaMoveFailed": "Nie udało się przenieść skryptu(-ów):\n{0}"
       },
       "Paths": {
         "AutoDetect": "Wykryto automatycznie",
@@ -2414,7 +2365,6 @@
       "TabCredits": "Twórcy",
       "BtnWebsite": "Strona WWW",
       "BtnGitHub": "GitHub",
-      "BtnClose": "Zamknij",
       "BtnOpenOnline": "Open Online",
       "BtnLabel": "O programie YMU",
       "Tooltip": "Wyświetl informacje o projekcie, zależności i licencje open source",
@@ -2437,16 +2387,10 @@
       "CreditsTestDesc": "Special thanks to all community members and beta testers who tested pre-release builds, verified bug fixes, and suggested improvements across game updates."
     },
     "Context": {
-      "Undo": "Cofnij",
-      "Redo": "Ponów",
       "Cut": "Wytnij",
       "Copy": "Kopiuj",
       "Paste": "Wklej",
-      "Delete": "Usuń",
-      "SelectAll": "Zaznacz wszystko",
-      "Browse": "Przeglądaj...",
-      "OpenExplorer": "Pokaż w Eksploratorze",
-      "Clear": "Wyczyść"
+      "OpenExplorer": "Pokaż w Eksploratorze"
     }
   },
   "ru_RU": {
@@ -2460,8 +2404,7 @@
       "Inject": "Инжект",
       "Settings": "Настройки",
       "Tooltip": {
-        "Risks": "Показать важные предупреждения и информацию",
-        "ProjectPage": "Открыть страницу проекта YMU в браузере"
+        "Risks": "Показать важные предупреждения и информацию"
       },
       "Mode": {
         "AutoDetected": "Обнаружено: {0} — выбрано автоматически.\nИспользуй переключатель на боковой панели, чтобы сменить.",
@@ -2473,7 +2416,6 @@
     "Common": {
       "Error": "Ошибка",
       "Info": "Информация",
-      "UnexpectedError": "Произошла неожиданная ошибка",
       "Restart": "Перезапустить",
       "Yes": "Да",
       "No": "Нет",
@@ -2526,7 +2468,7 @@
         "NewVersion": "Новая версия готова к скачиванию.",
         "CheckFailed": "Не удалось проверить обновления",
         "SuccessTitle": "Скачивание завершено",
-        "SuccessMsg": "DLL успешно скачана и проверена!",
+        "SuccessMsg": "DLL скачана. Контрольная сумма совпадает с указанной на GitHub.",
         "FailedTitle": "Ошибка скачивания",
         "FailedMsg": "Верификация не удалась. Проверь логи.",
         "UpdateTitle": "Обновление {0}",
@@ -2534,12 +2476,11 @@
       },
       "Help": {
         "Title": "Инфо о DLL и FSL",
-        "DllSteps": "1. Нажми [Скачать]\n2. Дождись окончания загрузки\n3. Файл находится в папке '%LOCALAPPDATA%/YMU/dll'\n\nЕсли файл удалился, добавь исключение\nв антивирус или временно отключи его.",
+        "DllSteps": "1. Нажми [Скачать]\n2. Дождись окончания загрузки\n3. Файл находится в папке '%LOCALAPPDATA%/YMU/dll'\n\nЕсли антивирус удалил файл, добавь исключение\nтолько для этого файла. Не отключай антивирус.",
         "FslSteps": "1. Скачай FSL (ссылка на вкладке «Риски»)\n2. Открой папку с GTA V\n3. Перетащи WINMM.dll в эту папку\n   (имя файла ДОЛЖНО быть именно 'WINMM.dll')\n4. Отключи BattlEye в Rockstar Games Launcher\n5. Готово!"
       },
       "Tooltip": {
         "Help": "Показать помощь по установке DLL и FSL",
-        "Channel": "Выбери версию YimMenu для скачивания",
         "ActiveChannel": "Активная редакция — меняется переключателем Legacy/Enhanced на боковой панели"
       },
       "Dialog": {
@@ -2549,7 +2490,11 @@
       },
       "Error": {
         "RateLimited": "Достигнут лимит запросов GitHub API. Попробуй снова через {0} мин.",
-        "FileLocked": "YimMenu.dll сейчас используется GTA V или другим процессом. Закрой GTA V и попробуй снова."
+        "FileLocked": "YimMenu.dll сейчас используется GTA V или другим процессом. Закрой GTA V и попробуй снова.",
+        "RateLimitedGeneric": "Достигнут лимит запросов GitHub API. Попробуй снова позже.",
+        "SecurityError": "Ошибка проверки безопасности: {0}",
+        "NetworkError": "Сетевая ошибка при обращении к GitHub. Проверь подключение к интернету и попробуй снова.",
+        "InvalidResponse": "Получен некорректный ответ от GitHub. Попробуй снова позже."
       }
     },
     "Inject": {
@@ -2584,8 +2529,6 @@
         "NoDll": "Сначала скачай DLL {0} на вкладке «Скачать»."
       },
       "Error": {
-        "NoDllSelected": "Ошибка: DLL не выбрана или не найдена.",
-        "ProcessLost": "Процесс GTA V пропал до инжекта.",
         "InjectionFailed": "Инжект не удался. Проверь логи.",
         "NoRockstarPath": "Не найден путь установки Rockstar Games.",
         "NoExeFound": "Исполняемый файл не найден в '{0}'",
@@ -2599,7 +2542,7 @@
         "ModuleNotFoundTitle": "Injection Failed",
         "ModuleNotFound": "GTA V could not load the YimMenu DLL — it may be incomplete or missing a dependency.\nRe-download it on the Download page. If it keeps failing, install the latest Microsoft Visual C++ Redistributable (x64).",
         "DllMissingTitle": "DLL Not Found",
-        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exclusion, then re-download it on the Download page.",
+        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exception for this file only, then re-download it on the Download page.",
         "NotADllTitle": "Not a Valid DLL",
         "NotADll": "The selected file isn't a valid Windows DLL.\nPick the correct YimMenu DLL, or use YMU's built-in download to get the right one.",
         "BadArchTitle": "Incompatible DLL",
@@ -2616,6 +2559,10 @@
         "Warn": "BattlEye активен. Инжект во время его работы может привести к бану аккаунта и чаще всего завершается ошибкой.\n\nЭто исключительно твоё решение и твой риск — настоятельно рекомендуется сначала отключить BattlEye в лаунчере.",
         "Proceed": "Всё равно заинжектить",
         "Learn": "Как отключить"
+      },
+      "DllChanged": {
+        "Title": "DLL изменена",
+        "Warn": "DLL меню больше не совпадает с файлом, который скачал YMU. Возможно, она повреждена или заменена другой программой.\n\nЕсли вы не заменяли её сами, скачайте её заново."
       }
     },
     "Settings": {
@@ -2623,7 +2570,6 @@
         "Appearance": "Внешний вид",
         "Injection": "Инжект",
         "Lua": "Настройки Lua",
-        "Other": "Прочее",
         "Paths": "Пользовательские пути",
         "Maintenance": "Обслуживание"
       },
@@ -2654,11 +2600,7 @@
           "DisableAll": "Отключить все скрипты одновременно (Безопасный режим)",
           "EnableAll": "Снова включить все отключенные скрипты"
         },
-        "NoScriptsDir": "Папка {0} пока не найдена.\nВыполни инжект один раз, чтобы создать её.",
-        "Btn": {
-          "DisableAll": "Отключить все",
-          "EnableAll": "Включить все"
-        }
+        "NoScriptsDir": "Папка {0} пока не найдена.\nВыполни инжект один раз, чтобы создать её."
       },
       "Other": {
         "DebugConsole": "Включить внешнюю debug-консоль",
@@ -2722,7 +2664,8 @@
         "LuaSafeModeDisabled": "{0} скрипт(ов) снова включено.",
         "SettingWriteFailed": "Failed to save setting to settings.json.",
         "FileMissing": "File does not exist yet:\n{0}",
-        "OpenFolderFailed": "Could not open folder:\n{0}"
+        "OpenFolderFailed": "Could not open folder:\n{0}",
+        "LuaMoveFailed": "Не удалось переместить скрипт(ы):\n{0}"
       },
       "Paths": {
         "AutoDetect": "Определено автоматически",
@@ -2764,7 +2707,6 @@
       "TabCredits": "Авторы",
       "BtnWebsite": "Веб-сайт",
       "BtnGitHub": "GitHub",
-      "BtnClose": "Закрыть",
       "BtnOpenOnline": "Open Online",
       "BtnLabel": "О программе YMU",
       "Tooltip": "Просмотр информации о проекте, зависимостях и лицензиях с открытым исходным кодом",
@@ -2787,16 +2729,10 @@
       "CreditsTestDesc": "Special thanks to all community members and beta testers who tested pre-release builds, verified bug fixes, and suggested improvements across game updates."
     },
     "Context": {
-      "Undo": "Отменить",
-      "Redo": "Повторить",
       "Cut": "Вырезать",
       "Copy": "Копировать",
       "Paste": "Вставить",
-      "Delete": "Удалить",
-      "SelectAll": "Выбрать все",
-      "Browse": "Обзор...",
-      "OpenExplorer": "Показать в Проводнике",
-      "Clear": "Очистить"
+      "OpenExplorer": "Показать в Проводнике"
     }
   },
   "uk_UA": {
@@ -2810,8 +2746,7 @@
       "Inject": "Інжект",
       "Settings": "Налаштування",
       "Tooltip": {
-        "Risks": "Показати важливі попередження та інформацію",
-        "ProjectPage": "Відкрити сторінку проєкту YMU в браузері"
+        "Risks": "Показати важливі попередження та інформацію"
       },
       "Mode": {
         "AutoDetected": "Виявлено: {0} — вибрано автоматично.\nВикористовуй перемикач на бічній панелі, щоб змінити.",
@@ -2823,7 +2758,6 @@
     "Common": {
       "Error": "Помилка",
       "Info": "Інформація",
-      "UnexpectedError": "Сталася неочікувана помилка",
       "Restart": "Перезапустити",
       "Yes": "Так",
       "No": "Ні",
@@ -2876,7 +2810,7 @@
         "NewVersion": "Нова версія готова до завантаження.",
         "CheckFailed": "Не вдалося перевірити оновлення",
         "SuccessTitle": "Завантаження завершено",
-        "SuccessMsg": "DLL успішно завантажена та перевірена!",
+        "SuccessMsg": "DLL завантажено. Контрольна сума збігається з указаною на GitHub.",
         "FailedTitle": "Помилка завантаження",
         "FailedMsg": "Верифікація не вдалася. Перевір логи.",
         "UpdateTitle": "Оновлення {0}",
@@ -2884,12 +2818,11 @@
       },
       "Help": {
         "Title": "Інфо про DLL та FSL",
-        "DllSteps": "1. Натисни [Завантажити]\n2. Дочекайся завершення завантаження\n3. Файл знаходиться в папці '%LOCALAPPDATA%/YMU/dll'\n\nЯкщо файл видалився, додай виняток\nв антивірус або тимчасово вимкни його.",
+        "DllSteps": "1. Натисни [Завантажити]\n2. Дочекайся завершення завантаження\n3. Файл знаходиться в папці '%LOCALAPPDATA%/YMU/dll'\n\nЯкщо антивірус видалив файл, додай виняток\nлише для цього файлу. Не вимикай антивірус.",
         "FslSteps": "1. Завантаж FSL (посилання на вкладці «Ризики»)\n2. Відкрий теку з GTA V\n3. Перетягни WINMM.dll у цю теку\n   (ім'я файлу ПОВИННО бути саме 'WINMM.dll')\n4. Вимкни BattlEye у Rockstar Games Launcher\n5. Готово!"
       },
       "Tooltip": {
         "Help": "Показати допомогу зі встановлення DLL та FSL",
-        "Channel": "Обери версію YimMenu для завантаження",
         "ActiveChannel": "Активна редакція — змінюється перемикачем Legacy/Enhanced на бічній панелі"
       },
       "Dialog": {
@@ -2899,7 +2832,11 @@
       },
       "Error": {
         "RateLimited": "Досягнуто ліміту запитів GitHub API. Спробуй знову через {0} хв.",
-        "FileLocked": "YimMenu.dll наразі використовується GTA V або іншим процесом. Будь ласка, закрий GTA V і спробуй знову."
+        "FileLocked": "YimMenu.dll наразі використовується GTA V або іншим процесом. Будь ласка, закрий GTA V і спробуй знову.",
+        "RateLimitedGeneric": "Досягнуто ліміту запитів GitHub API. Спробуй знову пізніше.",
+        "SecurityError": "Помилка перевірки безпеки: {0}",
+        "NetworkError": "Помилка мережі під час звернення до GitHub. Перевір підключення до інтернету і спробуй знову.",
+        "InvalidResponse": "Отримано некоректну відповідь від GitHub. Спробуй знову пізніше."
       }
     },
     "Inject": {
@@ -2934,8 +2871,6 @@
         "NoDll": "Спершу завантаж DLL {0} на вкладці «Завантажити»."
       },
       "Error": {
-        "NoDllSelected": "Помилка: DLL не обрана або не знайдена.",
-        "ProcessLost": "Процес GTA V зник до інжекту.",
         "InjectionFailed": "Інжект не вдався. Перевір логи.",
         "NoRockstarPath": "Не знайдено шлях встановлення Rockstar Games.",
         "NoExeFound": "Виконуваний файл не знайдено в '{0}'",
@@ -2949,7 +2884,7 @@
         "ModuleNotFoundTitle": "Injection Failed",
         "ModuleNotFound": "GTA V could not load the YimMenu DLL — it may be incomplete or missing a dependency.\nRe-download it on the Download page. If it keeps failing, install the latest Microsoft Visual C++ Redistributable (x64).",
         "DllMissingTitle": "DLL Not Found",
-        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exclusion, then re-download it on the Download page.",
+        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exception for this file only, then re-download it on the Download page.",
         "NotADllTitle": "Not a Valid DLL",
         "NotADll": "The selected file isn't a valid Windows DLL.\nPick the correct YimMenu DLL, or use YMU's built-in download to get the right one.",
         "BadArchTitle": "Incompatible DLL",
@@ -2966,6 +2901,10 @@
         "Warn": "BattlEye активний. Інжект під час його роботи може призвести до бану облікового запису та найчастіше завершується помилкою.\n\nЦе виключно твоє рішення і на твій власний ризик — наполегливо рекомендується спочатку вимкнути BattlEye у лаунчері.",
         "Proceed": "Все одно заінжектити",
         "Learn": "Як вимкнути"
+      },
+      "DllChanged": {
+        "Title": "DLL змінено",
+        "Warn": "DLL меню більше не збігається з файлом, який завантажив YMU. Можливо, її пошкоджено або замінено іншою програмою.\n\nЯкщо ви не замінювали її самі, завантажте її знову."
       }
     },
     "Settings": {
@@ -2973,7 +2912,6 @@
         "Appearance": "Вигляд",
         "Injection": "Інжект",
         "Lua": "Налаштування Lua",
-        "Other": "Інше",
         "Paths": "Користувацькі шляхи",
         "Maintenance": "Обслуговування"
       },
@@ -3004,11 +2942,7 @@
           "DisableAll": "Вимкнути всі скрипти одночасно (Безпечний режим)",
           "EnableAll": "Знову увімкнути всі вимкнені скрипти"
         },
-        "NoScriptsDir": "Папку {0} ще не знайдено.\nВиконай інжект один раз, щоб її створити.",
-        "Btn": {
-          "DisableAll": "Вимкнути все",
-          "EnableAll": "Увімкнути все"
-        }
+        "NoScriptsDir": "Папку {0} ще не знайдено.\nВиконай інжект один раз, щоб її створити."
       },
       "Other": {
         "DebugConsole": "Увімкнути зовнішню Debug-консоль",
@@ -3072,7 +3006,8 @@
         "LuaSafeModeDisabled": "{0} скрипт(ів) знову увімкнено.",
         "SettingWriteFailed": "Failed to save setting to settings.json.",
         "FileMissing": "File does not exist yet:\n{0}",
-        "OpenFolderFailed": "Could not open folder:\n{0}"
+        "OpenFolderFailed": "Could not open folder:\n{0}",
+        "LuaMoveFailed": "Не вдалося перемістити скрипт(и):\n{0}"
       },
       "Paths": {
         "AutoDetect": "Визначено автоматично",
@@ -3114,7 +3049,6 @@
       "TabCredits": "Автори",
       "BtnWebsite": "Вебсайт",
       "BtnGitHub": "GitHub",
-      "BtnClose": "Закрити",
       "BtnOpenOnline": "Open Online",
       "BtnLabel": "Про YMU",
       "Tooltip": "Переглянути інформацію про проєкт, залежності та ліцензії відкритого вихідного коду",
@@ -3137,16 +3071,10 @@
       "CreditsTestDesc": "Special thanks to all community members and beta testers who tested pre-release builds, verified bug fixes, and suggested improvements across game updates."
     },
     "Context": {
-      "Undo": "Скасувати",
-      "Redo": "Повторити",
       "Cut": "Вирізати",
       "Copy": "Копіювати",
       "Paste": "Вставити",
-      "Delete": "Видалити",
-      "SelectAll": "Виділити все",
-      "Browse": "Огляд...",
-      "OpenExplorer": "Показати у Провіднику",
-      "Clear": "Очистити"
+      "OpenExplorer": "Показати у Провіднику"
     }
   },
   "tr_TR": {
@@ -3160,8 +3088,7 @@
       "Inject": "Inject",
       "Settings": "Ayarlar",
       "Tooltip": {
-        "Risks": "Önemli uyarıları ve bilgileri göster",
-        "ProjectPage": "YMU proje sayfasını tarayıcıda aç"
+        "Risks": "Önemli uyarıları ve bilgileri göster"
       },
       "Mode": {
         "AutoDetected": "{0} algılandı — otomatik seçildi.\nDeğiştirmek için kenar çubuğundaki anahtarı kullan.",
@@ -3173,7 +3100,6 @@
     "Common": {
       "Error": "Hata",
       "Info": "Bilgi",
-      "UnexpectedError": "Beklenmeyen bir hata oluştu",
       "Restart": "Şimdi Yeniden Başlat",
       "Yes": "Evet",
       "No": "Hayır",
@@ -3226,7 +3152,7 @@
         "NewVersion": "Yeni bir sürüm indirilmeye hazır.",
         "CheckFailed": "Güncelleme kontrolü başarısız",
         "SuccessTitle": "İndirme Tamamlandı",
-        "SuccessMsg": "DLL başarıyla indirildi ve doğrulandı!",
+        "SuccessMsg": "DLL indirildi. Sağlama toplamı GitHub'dakiyle eşleşiyor.",
         "FailedTitle": "İndirme Başarısız",
         "FailedMsg": "Doğrulama hatası. Lütfen logları kontrol et.",
         "UpdateTitle": "{0} Güncellemesi",
@@ -3234,12 +3160,11 @@
       },
       "Help": {
         "Title": "DLL & FSL Bilgisi",
-        "DllSteps": "1. [İndir] butonuna tıkla\n2. İndirme bitene kadar bekle\n3. Dosya '%LOCALAPPDATA%/YMU/dll' klasöründe olacak\n\nEğer dosya silinirse, antivirüsüne istisna ekle\nveya geçici olarak devre dışı bırak.",
+        "DllSteps": "1. [İndir] butonuna tıkla\n2. İndirme bitene kadar bekle\n3. Dosya '%LOCALAPPDATA%/YMU/dll' klasöründe olacak\n\nAntivirüsün dosyayı silerse, yalnızca bu dosya için\nistisna ekle. Antivirüsünü açık bırak.",
         "FslSteps": "1. FSL'i indir (Riskler sayfasındaki bağlantı)\n2. GTA V klasörünü aç\n3. WINMM.dll dosyasını bu klasöre koy\n   (dosya adı TAM OLARAK 'WINMM.dll' olmalıdır)\n4. Rockstar Games Launcher'da BattlEye'ı devre dışı bırak\n5. Hazır!"
       },
       "Tooltip": {
         "Help": "DLL ve FSL kurulum yardımını göster",
-        "Channel": "İndirilecek YimMenu sürümünü seç",
         "ActiveChannel": "Aktif sürüm — kenar çubuğundaki Legacy/Enhanced anahtarıyla değiştir"
       },
       "Dialog": {
@@ -3249,7 +3174,11 @@
       },
       "Error": {
         "RateLimited": "GitHub API istek sınırına ulaşıldı. Lütfen {0} dakika sonra tekrar dene.",
-        "FileLocked": "YimMenu.dll şu anda GTA V veya başka bir işlem tarafından kullanılıyor. Lütfen GTA V'i kapatıp tekrar deneyin."
+        "FileLocked": "YimMenu.dll şu anda GTA V veya başka bir işlem tarafından kullanılıyor. Lütfen GTA V'i kapatıp tekrar deneyin.",
+        "RateLimitedGeneric": "GitHub API istek sınırına ulaşıldı. Lütfen daha sonra tekrar dene.",
+        "SecurityError": "Güvenlik doğrulaması başarısız oldu: {0}",
+        "NetworkError": "GitHub'a bağlanırken ağ hatası oluştu. Lütfen internet bağlantını kontrol edip tekrar dene.",
+        "InvalidResponse": "GitHub'dan geçersiz yanıt alındı. Lütfen daha sonra tekrar dene."
       }
     },
     "Inject": {
@@ -3284,8 +3213,6 @@
         "NoDll": "Önce İndirme sayfasından {0} DLL'ini indir."
       },
       "Error": {
-        "NoDllSelected": "Hata: Inject için DLL seçilmedi veya bulunamadı.",
-        "ProcessLost": "Inject işleminden önce GTA V işlemi kayboldu.",
         "InjectionFailed": "Inject başarısız. Detaylar için loglara bak.",
         "NoRockstarPath": "Rockstar Games kurulum yolu bulunamadı.",
         "NoExeFound": "Executable şurada bulunamadı: '{0}'",
@@ -3299,7 +3226,7 @@
         "ModuleNotFoundTitle": "Injection Failed",
         "ModuleNotFound": "GTA V could not load the YimMenu DLL — it may be incomplete or missing a dependency.\nRe-download it on the Download page. If it keeps failing, install the latest Microsoft Visual C++ Redistributable (x64).",
         "DllMissingTitle": "DLL Not Found",
-        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exclusion, then re-download it on the Download page.",
+        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exception for this file only, then re-download it on the Download page.",
         "NotADllTitle": "Not a Valid DLL",
         "NotADll": "The selected file isn't a valid Windows DLL.\nPick the correct YimMenu DLL, or use YMU's built-in download to get the right one.",
         "BadArchTitle": "Incompatible DLL",
@@ -3316,6 +3243,10 @@
         "Warn": "BattlEye aktif. Çalışırken inject etmek hesabının yasaklanmasına yol açabilir ve genellikle doğrudan başarısız olur.\n\nBu tamamen senin kararın ve kendi riskindir — önce launcher'ında BattlEye'ı kapatman şiddetle tavsiye edilir.",
         "Proceed": "Yine de inject et",
         "Learn": "Nasıl kapatılır"
+      },
+      "DllChanged": {
+        "Title": "DLL değişmiş",
+        "Warn": "Menü DLL'i artık YMU'nun indirdiği dosya değil. Bozulmuş veya başka bir program tarafından değiştirilmiş olabilir.\n\nDosyayı kendiniz değiştirmediyseniz yeniden indirin."
       }
     },
     "Settings": {
@@ -3323,7 +3254,6 @@
         "Appearance": "Görünüm",
         "Injection": "Inject",
         "Lua": "Lua Ayarları",
-        "Other": "Diğer",
         "Paths": "Özel yollar",
         "Maintenance": "Bakım"
       },
@@ -3354,11 +3284,7 @@
           "DisableAll": "Tüm scriptleri aynı anda devre dışı bırak (Güvenli Mod)",
           "EnableAll": "Devre dışı bırakılan tüm komut dosyalarını yeniden etkinleştir"
         },
-        "NoScriptsDir": "Henüz {0} klasörü bulunamadı.\nOluşturmak için bir kez inject et.",
-        "Btn": {
-          "DisableAll": "Tümünü Devre Dışı Bırak",
-          "EnableAll": "Tümünü Etkinleştir"
-        }
+        "NoScriptsDir": "Henüz {0} klasörü bulunamadı.\nOluşturmak için bir kez inject et."
       },
       "Other": {
         "DebugConsole": "Harici Debug Konsolunu Aç",
@@ -3422,7 +3348,8 @@
         "LuaSafeModeDisabled": "{0} script yeniden etkinleştirildi.",
         "SettingWriteFailed": "Failed to save setting to settings.json.",
         "FileMissing": "File does not exist yet:\n{0}",
-        "OpenFolderFailed": "Could not open folder:\n{0}"
+        "OpenFolderFailed": "Could not open folder:\n{0}",
+        "LuaMoveFailed": "Betik(ler) taşınamadı:\n{0}"
       },
       "Paths": {
         "AutoDetect": "Otomatik algılandı",
@@ -3464,7 +3391,6 @@
       "TabCredits": "Emeği Geçenler",
       "BtnWebsite": "Web Sitesi",
       "BtnGitHub": "GitHub",
-      "BtnClose": "Kapat",
       "BtnOpenOnline": "Open Online",
       "BtnLabel": "YMU Hakkında",
       "Tooltip": "Proje bilgilerini, bağımlılıkları ve açık kaynak lisanslarını görüntüleyin",
@@ -3487,16 +3413,10 @@
       "CreditsTestDesc": "Special thanks to all community members and beta testers who tested pre-release builds, verified bug fixes, and suggested improvements across game updates."
     },
     "Context": {
-      "Undo": "Geri Al",
-      "Redo": "Yinele",
       "Cut": "Kes",
       "Copy": "Kopyala",
       "Paste": "Yapıştır",
-      "Delete": "Sil",
-      "SelectAll": "Tümünü Seç",
-      "Browse": "Gözat...",
-      "OpenExplorer": "Dosya Gezgini'nde Göster",
-      "Clear": "Temizle"
+      "OpenExplorer": "Dosya Gezgini'nde Göster"
     }
   },
   "zh_Hans": {
@@ -3510,8 +3430,7 @@
       "Inject": "注入",
       "Settings": "设置",
       "Tooltip": {
-        "Risks": "显示重要警告和信息",
-        "ProjectPage": "在浏览器中打开 YMU 项目页面"
+        "Risks": "显示重要警告和信息"
       },
       "Mode": {
         "AutoDetected": "检测到 {0} — 已自动选择。\n使用侧边栏的开关进行切换。",
@@ -3523,7 +3442,6 @@
     "Common": {
       "Error": "错误",
       "Info": "信息",
-      "UnexpectedError": "发生意外错误",
       "Restart": "立即重启",
       "Yes": "是",
       "No": "否",
@@ -3576,7 +3494,7 @@
         "NewVersion": "新版本已准备好下载。",
         "CheckFailed": "检查更新失败",
         "SuccessTitle": "下载完成",
-        "SuccessMsg": "DLL 已成功下载并通过验证！",
+        "SuccessMsg": "DLL 已下载，校验和与 GitHub 上的一致。",
         "FailedTitle": "下载失败",
         "FailedMsg": "验证失败，请检查日志。",
         "UpdateTitle": "{0} 更新",
@@ -3584,12 +3502,11 @@
       },
       "Help": {
         "Title": "DLL 和 FSL 说明",
-        "DllSteps": "1. 点击 [下载]\n2. 等待下载完成\n3. 文件位于 '%LOCALAPPDATA%/YMU/dll' 文件夹中\n\n如果文件被删除，请在杀毒软件中添加排除项\n或暂时禁用杀毒软件。",
+        "DllSteps": "1. 点击 [下载]\n2. 等待下载完成\n3. 文件位于 '%LOCALAPPDATA%/YMU/dll' 文件夹中\n\n如果杀毒软件删除了该文件，请仅为此文件添加排除项。\n请保持杀毒软件开启。",
         "FslSteps": "1. 下载 FSL（“风险提示”页面中提供链接）\n2. 打开你的 GTA V 安装目录\n3. 将 WINMM.dll 放入该文件夹\n   （文件名必须完全是 'WINMM.dll'）\n4. 在 Rockstar Games Launcher 中关闭 BattlEye\n5. 完成！"
       },
       "Tooltip": {
         "Help": "显示 DLL 和 FSL 安装帮助",
-        "Channel": "选择要下载的 YimMenu 版本",
         "ActiveChannel": "当前版本 — 用侧边栏的 Legacy/Enhanced 开关来切换"
       },
       "Dialog": {
@@ -3599,7 +3516,11 @@
       },
       "Error": {
         "RateLimited": "已达到 GitHub API 速率限制。请在 {0} 分钟后重试。",
-        "FileLocked": "YimMenu.dll 当前正被 GTA V 或其他进程占用。请关闭 GTA V 后重试。"
+        "FileLocked": "YimMenu.dll 当前正被 GTA V 或其他进程占用。请关闭 GTA V 后重试。",
+        "RateLimitedGeneric": "已达到 GitHub API 速率限制。请稍后重试。",
+        "SecurityError": "安全验证失败：{0}",
+        "NetworkError": "连接 GitHub 时发生网络错误。请检查网络连接后重试。",
+        "InvalidResponse": "从 GitHub 收到了无效响应。请稍后重试。"
       }
     },
     "Inject": {
@@ -3634,8 +3555,6 @@
         "NoDll": "请先在下载页面下载 {0} DLL。"
       },
       "Error": {
-        "NoDllSelected": "错误：未选择或未找到用于注入的 DLL。",
-        "ProcessLost": "注入前 GTA V 进程已退出。",
         "InjectionFailed": "注入失败，详情请查看日志。",
         "NoRockstarPath": "找不到 Rockstar Games 安装路径。",
         "NoExeFound": "未在 '{0}' 找到可执行文件",
@@ -3649,7 +3568,7 @@
         "ModuleNotFoundTitle": "注入失败",
         "ModuleNotFound": "GTA V 无法加载 YimMenu DLL，它可能不完整或缺少依赖项。\n请在下载页面重新下载。如果仍然失败，请安装最新的 Microsoft Visual C++ 可再发行组件（x64）。",
         "DllMissingTitle": "未找到 DLL",
-        "DllMissing": "磁盘上未找到菜单 DLL。\n你的杀毒软件可能已将其隔离 — YimMenu 经常被误报。请添加排除项，然后在下载页面重新下载。",
+        "DllMissing": "磁盘上未找到菜单 DLL。\n你的杀毒软件可能已将其隔离 — YimMenu 经常被误报。请仅为此文件添加排除项，然后在下载页面重新下载。",
         "NotADllTitle": "不是有效的 DLL",
         "NotADll": "所选文件不是有效的 Windows DLL。\n请选择正确的 YimMenu DLL，或使用 YMU 的内置下载功能获取正确的文件。",
         "BadArchTitle": "DLL 不兼容",
@@ -3666,6 +3585,10 @@
         "Warn": "BattlEye 处于活动状态。在其运行时注入可能会导致你的账号被封禁，并且通常会直接失败。\n\n这完全取决于你自己的决定并自担风险 — 强烈建议先在启动器中禁用 BattlEye。",
         "Proceed": "仍然注入",
         "Learn": "如何禁用"
+      },
+      "DllChanged": {
+        "Title": "DLL 已更改",
+        "Warn": "菜单 DLL 已不是 YMU 下载的文件。它可能已损坏，或被其他程序替换。\n\n如果不是你自己替换的，请重新下载。"
       }
     },
     "Settings": {
@@ -3673,7 +3596,6 @@
         "Appearance": "外观",
         "Injection": "注入",
         "Lua": "Lua 设置",
-        "Other": "其他",
         "Paths": "自定义路径",
         "Maintenance": "维护"
       },
@@ -3704,11 +3626,7 @@
           "DisableAll": "一次性禁用所有脚本（安全模式）",
           "EnableAll": "重新启用所有已禁用的脚本"
         },
-        "NoScriptsDir": "尚未找到 {0} 文件夹。\n请先注入并运行一次 YimMenu 以生成该文件夹。",
-        "Btn": {
-          "DisableAll": "全部禁用",
-          "EnableAll": "全部启用"
-        }
+        "NoScriptsDir": "尚未找到 {0} 文件夹。\n请先注入并运行一次 YimMenu 以生成该文件夹。"
       },
       "Other": {
         "DebugConsole": "启用外部调试控制台",
@@ -3772,7 +3690,8 @@
         "LuaSafeModeDisabled": "{0} 个脚本已重新启用。",
         "SettingWriteFailed": "无法将设置保存到 settings.json。",
         "FileMissing": "文件尚不存在：\n{0}",
-        "OpenFolderFailed": "无法打开文件夹：\n{0}"
+        "OpenFolderFailed": "无法打开文件夹：\n{0}",
+        "LuaMoveFailed": "无法移动脚本：\n{0}"
       },
       "Paths": {
         "AutoDetect": "自动检测",
@@ -3814,7 +3733,6 @@
       "TabCredits": "致谢",
       "BtnWebsite": "官方网站",
       "BtnGitHub": "GitHub",
-      "BtnClose": "关闭",
       "BtnOpenOnline": "在线查看",
       "BtnLabel": "关于 YMU",
       "Tooltip": "查看项目信息、依赖项与开源许可",
@@ -3837,16 +3755,10 @@
       "CreditsTestDesc": "特别感谢所有测试预发布版本、验证问题修复并为各次游戏更新提出改进建议的社区成员与 Beta 测试者。"
     },
     "Context": {
-      "Undo": "撤销",
-      "Redo": "重做",
       "Cut": "剪切",
       "Copy": "复制",
       "Paste": "粘贴",
-      "Delete": "删除",
-      "SelectAll": "全选",
-      "Browse": "浏览...",
-      "OpenExplorer": "在资源管理器中显示",
-      "Clear": "清除"
+      "OpenExplorer": "在资源管理器中显示"
     }
   },
   "zh_Hant": {
@@ -3860,8 +3772,7 @@
       "Inject": "注入",
       "Settings": "設定",
       "Tooltip": {
-        "Risks": "顯示重要警告與資訊",
-        "ProjectPage": "在瀏覽器中開啟 YMU 專案頁面"
+        "Risks": "顯示重要警告與資訊"
       },
       "Mode": {
         "AutoDetected": "偵測到 {0} — 已自動選擇。\n使用側邊欄的開關切換。",
@@ -3873,7 +3784,6 @@
     "Common": {
       "Error": "錯誤",
       "Info": "資訊",
-      "UnexpectedError": "發生意外錯誤",
       "Restart": "立即重新啟動",
       "Yes": "是",
       "No": "否",
@@ -3926,7 +3836,7 @@
         "NewVersion": "新版本已準備好下載。",
         "CheckFailed": "檢查更新失敗",
         "SuccessTitle": "下載完成",
-        "SuccessMsg": "DLL 已成功下載並通過驗證！",
+        "SuccessMsg": "DLL 已下載，校驗和與 GitHub 上的一致。",
         "FailedTitle": "下載失敗",
         "FailedMsg": "驗證失敗，請檢查日誌。",
         "UpdateTitle": "{0} 更新",
@@ -3934,12 +3844,11 @@
       },
       "Help": {
         "Title": "DLL 與 FSL 說明",
-        "DllSteps": "1. 點擊 [下載]\n2. 等待下載完成\n3. 檔案位於 '%LOCALAPPDATA%/YMU/dll' 資料夾中\n\n如果檔案被刪除，請在防毒軟體中將其設為例外\n或暫時關閉防毒軟體。",
+        "DllSteps": "1. 點擊 [下載]\n2. 等待下載完成\n3. 檔案位於 '%LOCALAPPDATA%/YMU/dll' 資料夾中\n\n如果防毒軟體刪除了該檔案，請僅將此檔案設為例外。\n請保持防毒軟體開啟。",
         "FslSteps": "1. 下載 FSL（「風險提示」頁面中提供連結）\n2. 開啟你的 GTA V 安裝資料夾\n3. 將 WINMM.dll 放入該資料夾\n   （檔案名稱必須完全為 'WINMM.dll'）\n4. 在 Rockstar Games Launcher 中停用 BattlEye\n5. 完成！"
       },
       "Tooltip": {
         "Help": "顯示 DLL 與 FSL 安裝說明",
-        "Channel": "選擇要下載的 YimMenu 版本",
         "ActiveChannel": "目前版本 — 用側邊欄的 Legacy/Enhanced 開關切換"
       },
       "Dialog": {
@@ -3949,7 +3858,11 @@
       },
       "Error": {
         "RateLimited": "已達到 GitHub API 速率限制。請在 {0} 分鐘後重試。",
-        "FileLocked": "YimMenu.dll 目前正由 GTA V 或其他處理程序使用中。請關閉 GTA V 後重試。"
+        "FileLocked": "YimMenu.dll 目前正由 GTA V 或其他處理程序使用中。請關閉 GTA V 後重試。",
+        "RateLimitedGeneric": "已達到 GitHub API 速率限制。請稍後重試。",
+        "SecurityError": "安全驗證失敗：{0}",
+        "NetworkError": "連線至 GitHub 時發生網路錯誤。請檢查網路連線後重試。",
+        "InvalidResponse": "從 GitHub 收到無效回應。請稍後重試。"
       }
     },
     "Inject": {
@@ -3984,8 +3897,6 @@
         "NoDll": "請先在下載頁面下載 {0} DLL。"
       },
       "Error": {
-        "NoDllSelected": "錯誤：未選擇或找不到要注入的 DLL。",
-        "ProcessLost": "注入前 GTA V 處理程序已結束。",
         "InjectionFailed": "注入失敗，詳情請查看日誌。",
         "NoRockstarPath": "找不到 Rockstar Games 安裝路徑。",
         "NoExeFound": "在 '{0}' 找不到可執行檔",
@@ -3999,7 +3910,7 @@
         "ModuleNotFoundTitle": "注入失敗",
         "ModuleNotFound": "GTA V 無法載入 YimMenu DLL，它可能不完整或缺少相依元件。\n請在下載頁面重新下載。如果仍然失敗，請安裝最新的 Microsoft Visual C++ 可轉散發套件（x64）。",
         "DllMissingTitle": "找不到 DLL",
-        "DllMissing": "磁碟上找不到選單 DLL。\n你的防毒軟體可能已將其隔離 — YimMenu 經常被誤報。請新增例外項目，然後在下載頁面重新下載。",
+        "DllMissing": "磁碟上找不到選單 DLL。\n你的防毒軟體可能已將其隔離 — YimMenu 經常被誤報。請僅為此檔案新增例外項目，然後在下載頁面重新下載。",
         "NotADllTitle": "不是有效的 DLL",
         "NotADll": "所選檔案不是有效的 Windows DLL。\n請選擇正確的 YimMenu DLL，或使用 YMU 的內建下載功能取得正確的檔案。",
         "BadArchTitle": "DLL 不相容",
@@ -4016,6 +3927,10 @@
         "Warn": "BattlEye 處於活動狀態。在其執行時注入可能會導致你的帳號被封鎖，並且通常會直接失敗。\n\n這完全由你自己決定並自擔風險 — 強烈建議先在啟動器中停用 BattlEye。",
         "Proceed": "仍然注入",
         "Learn": "如何停用"
+      },
+      "DllChanged": {
+        "Title": "DLL 已變更",
+        "Warn": "選單 DLL 已不是 YMU 下載的檔案。它可能已損毀，或被其他程式取代。\n\n如果不是你自己取代的，請重新下載。"
       }
     },
     "Settings": {
@@ -4023,7 +3938,6 @@
         "Appearance": "外觀",
         "Injection": "注入",
         "Lua": "Lua 設定",
-        "Other": "其他",
         "Paths": "自訂路徑",
         "Maintenance": "維護"
       },
@@ -4054,11 +3968,7 @@
           "DisableAll": "一次停用所有腳本（安全模式）",
           "EnableAll": "重新啟用所有已停用的腳本"
         },
-        "NoScriptsDir": "尚未找到 {0} 資料夾。\n請先注入並執行一次 YimMenu 以建立該資料夾。",
-        "Btn": {
-          "DisableAll": "全部停用",
-          "EnableAll": "全部啟用"
-        }
+        "NoScriptsDir": "尚未找到 {0} 資料夾。\n請先注入並執行一次 YimMenu 以建立該資料夾。"
       },
       "Other": {
         "DebugConsole": "啟用外部除錯控制台",
@@ -4122,7 +4032,8 @@
         "LuaSafeModeDisabled": "{0} 個腳本已重新啟用。",
         "SettingWriteFailed": "無法將設定儲存到 settings.json。",
         "FileMissing": "檔案尚不存在：\n{0}",
-        "OpenFolderFailed": "無法開啟資料夾：\n{0}"
+        "OpenFolderFailed": "無法開啟資料夾：\n{0}",
+        "LuaMoveFailed": "無法移動腳本：\n{0}"
       },
       "Paths": {
         "AutoDetect": "自動偵測",
@@ -4164,7 +4075,6 @@
       "TabCredits": "致謝",
       "BtnWebsite": "官方網站",
       "BtnGitHub": "GitHub",
-      "BtnClose": "關閉",
       "BtnOpenOnline": "線上檢視",
       "BtnLabel": "關於 YMU",
       "Tooltip": "檢視專案資訊、相依性與開源授權",
@@ -4187,16 +4097,10 @@
       "CreditsTestDesc": "特別感謝所有測試預先發佈版本、驗證問題修正並為各次遊戲更新提出改進建議的社群成員與 Beta 測試者。"
     },
     "Context": {
-      "Undo": "復原",
-      "Redo": "重做",
       "Cut": "剪下",
       "Copy": "複製",
       "Paste": "貼上",
-      "Delete": "刪除",
-      "SelectAll": "全選",
-      "Browse": "瀏覽...",
-      "OpenExplorer": "在檔案總管中顯示",
-      "Clear": "清除"
+      "OpenExplorer": "在檔案總管中顯示"
     }
   },
   "zh_TW": {
@@ -4210,8 +4114,7 @@
       "Inject": "注入",
       "Settings": "設定",
       "Tooltip": {
-        "Risks": "顯示重要警告與資訊",
-        "ProjectPage": "在瀏覽器中開啟 YMU 專案頁面"
+        "Risks": "顯示重要警告與資訊"
       },
       "Mode": {
         "AutoDetected": "偵測到 {0} — 已自動選擇。\n使用側邊欄的開關切換。",
@@ -4223,7 +4126,6 @@
     "Common": {
       "Error": "錯誤",
       "Info": "資訊",
-      "UnexpectedError": "發生意外錯誤",
       "Restart": "立即重新啟動",
       "Yes": "是",
       "No": "否",
@@ -4276,7 +4178,7 @@
         "NewVersion": "新版本已準備好下載。",
         "CheckFailed": "檢查更新失敗",
         "SuccessTitle": "下載完成",
-        "SuccessMsg": "DLL 已成功下載並通過驗證！",
+        "SuccessMsg": "DLL 已下載，總和檢查碼與 GitHub 上的一致。",
         "FailedTitle": "下載失敗",
         "FailedMsg": "驗證失敗，請檢查記錄檔。",
         "UpdateTitle": "{0} 更新",
@@ -4284,12 +4186,11 @@
       },
       "Help": {
         "Title": "DLL 與 FSL 說明",
-        "DllSteps": "1. 點選 [下載]\n2. 等待下載完成\n3. 檔案位於 '%LOCALAPPDATA%/YMU/dll' 資料夾中\n\n如果檔案被刪除，請在防毒軟體中將其設為例外\n或暫時關閉防毒軟體。",
+        "DllSteps": "1. 點選 [下載]\n2. 等待下載完成\n3. 檔案位於 '%LOCALAPPDATA%/YMU/dll' 資料夾中\n\n如果防毒軟體刪除了該檔案，請僅將此檔案設為例外。\n請保持防毒軟體開啟。",
         "FslSteps": "1. 下載 FSL（「風險提示」頁面中提供連結）\n2. 開啟你的 GTA V 安裝資料夾\n3. 將 WINMM.dll 放入該資料夾\n   （檔案名稱必須完全為 'WINMM.dll'）\n4. 在 Rockstar Games Launcher 中停用 BattlEye\n5. 完成！"
       },
       "Tooltip": {
         "Help": "顯示 DLL 與 FSL 安裝說明",
-        "Channel": "選擇要下載的 YimMenu 版本",
         "ActiveChannel": "目前版本 — 用側邊欄的 Legacy/Enhanced 開關切換"
       },
       "Dialog": {
@@ -4299,7 +4200,11 @@
       },
       "Error": {
         "RateLimited": "已達到 GitHub API 速率限制。請在 {0} 分鐘後重試。",
-        "FileLocked": "YimMenu.dll 目前正由 GTA V 或其他處理程序使用中。請關閉 GTA V 後重試。"
+        "FileLocked": "YimMenu.dll 目前正由 GTA V 或其他處理程序使用中。請關閉 GTA V 後重試。",
+        "RateLimitedGeneric": "已達到 GitHub API 速率限制。請稍後重試。",
+        "SecurityError": "安全驗證失敗：{0}",
+        "NetworkError": "連線至 GitHub 時發生網路錯誤。請檢查網路連線後重試。",
+        "InvalidResponse": "從 GitHub 收到無效回應。請稍後重試。"
       }
     },
     "Inject": {
@@ -4334,8 +4239,6 @@
         "NoDll": "請先在下載頁面下載 {0} DLL。"
       },
       "Error": {
-        "NoDllSelected": "錯誤：未選取或找不到要注入的 DLL。",
-        "ProcessLost": "注入前 GTA V 處理程序已結束。",
         "InjectionFailed": "注入失敗，詳情請查看記錄檔。",
         "NoRockstarPath": "找不到 Rockstar Games 安裝路徑。",
         "NoExeFound": "在 '{0}' 找不到可執行檔",
@@ -4349,7 +4252,7 @@
         "ModuleNotFoundTitle": "注入失敗",
         "ModuleNotFound": "GTA V 無法載入 YimMenu DLL，它可能不完整或缺少相依元件。\n請在下載頁面重新下載。如果仍然失敗，請安裝最新的 Microsoft Visual C++ 可轉散發套件（x64）。",
         "DllMissingTitle": "找不到 DLL",
-        "DllMissing": "磁碟上找不到選單 DLL。\n你的防毒軟體可能已將其隔離 — YimMenu 經常被誤報。請新增排除項目，然後在下載頁面重新下載。",
+        "DllMissing": "磁碟上找不到選單 DLL。\n你的防毒軟體可能已將其隔離 — YimMenu 經常被誤報。請僅為此檔案新增排除項目，然後在下載頁面重新下載。",
         "NotADllTitle": "不是有效的 DLL",
         "NotADll": "所選檔案不是有效的 Windows DLL。\n請選擇正確的 YimMenu DLL，或使用 YMU 的內建下載功能取得正確的檔案。",
         "BadArchTitle": "DLL 不相容",
@@ -4366,6 +4269,10 @@
         "Warn": "BattlEye 處於運作狀態。在其執行時注入可能會導致你的帳號被封鎖，且通常會直接失敗。\n\n這完全由你自己決定並自負風險 — 強烈建議先在啟動器中停用 BattlEye。",
         "Proceed": "仍要注入",
         "Learn": "如何停用"
+      },
+      "DllChanged": {
+        "Title": "DLL 已變更",
+        "Warn": "選單 DLL 已不是 YMU 下載的檔案。它可能已損毀，或被其他程式取代。\n\n如果不是你自己取代的，請重新下載。"
       }
     },
     "Settings": {
@@ -4373,7 +4280,6 @@
         "Appearance": "外觀",
         "Injection": "注入",
         "Lua": "Lua 設定",
-        "Other": "其他",
         "Paths": "自訂路徑",
         "Maintenance": "維護"
       },
@@ -4404,11 +4310,7 @@
           "DisableAll": "一次停用所有腳本（安全模式）",
           "EnableAll": "重新啟用所有已停用的腳本"
         },
-        "NoScriptsDir": "尚未找到 {0} 資料夾。\n請先注入並執行一次 YimMenu 以建立該資料夾。",
-        "Btn": {
-          "DisableAll": "全部停用",
-          "EnableAll": "全部啟用"
-        }
+        "NoScriptsDir": "尚未找到 {0} 資料夾。\n請先注入並執行一次 YimMenu 以建立該資料夾。"
       },
       "Other": {
         "DebugConsole": "啟用外部除錯主控台",
@@ -4472,7 +4374,8 @@
         "LuaSafeModeDisabled": "{0} 個腳本已重新啟用。",
         "SettingWriteFailed": "無法將設定儲存到 settings.json。",
         "FileMissing": "檔案尚不存在：\n{0}",
-        "OpenFolderFailed": "無法開啟資料夾：\n{0}"
+        "OpenFolderFailed": "無法開啟資料夾：\n{0}",
+        "LuaMoveFailed": "無法移動腳本：\n{0}"
       },
       "Paths": {
         "AutoDetect": "自動偵測",
@@ -4514,7 +4417,6 @@
       "TabCredits": "致謝",
       "BtnWebsite": "官方網站",
       "BtnGitHub": "GitHub",
-      "BtnClose": "關閉",
       "BtnOpenOnline": "線上檢視",
       "BtnLabel": "關於 YMU",
       "Tooltip": "檢視專案資訊、相依性與開源授權",
@@ -4537,16 +4439,10 @@
       "CreditsTestDesc": "特別感謝所有測試預先釋出版本、驗證問題修正並為各次遊戲更新提出改進建議的社群成員與 Beta 測試者。"
     },
     "Context": {
-      "Undo": "復原",
-      "Redo": "重做",
       "Cut": "剪下",
       "Copy": "複製",
       "Paste": "貼上",
-      "Delete": "刪除",
-      "SelectAll": "全選",
-      "Browse": "瀏覽...",
-      "OpenExplorer": "在檔案總管中顯示",
-      "Clear": "清除"
+      "OpenExplorer": "在檔案總管中顯示"
     }
   },
   "ja_JP": {
@@ -4560,8 +4456,7 @@
       "Inject": "インジェクト",
       "Settings": "設定",
       "Tooltip": {
-        "Risks": "重要な警告と情報を表示",
-        "ProjectPage": "ブラウザでYMUのプロジェクトページを開く"
+        "Risks": "重要な警告と情報を表示"
       },
       "Mode": {
         "AutoDetected": "{0} を検出しました — 自動的に選択しました。\nサイドバーのスイッチで変更できます。",
@@ -4573,7 +4468,6 @@
     "Common": {
       "Error": "エラー",
       "Info": "情報",
-      "UnexpectedError": "予期せぬエラーが発生しました",
       "Restart": "今すぐ再起動",
       "Yes": "はい",
       "No": "いいえ",
@@ -4626,7 +4520,7 @@
         "NewVersion": "新しいバージョンのダウンロード準備ができました。",
         "CheckFailed": "更新の確認に失敗しました",
         "SuccessTitle": "ダウンロード完了",
-        "SuccessMsg": "DLLのダウンロードと検証が完了しました！",
+        "SuccessMsg": "DLLをダウンロードしました。チェックサムはGitHubのものと一致しています。",
         "FailedTitle": "ダウンロード失敗",
         "FailedMsg": "検証に失敗しました。ログを確認してください。",
         "UpdateTitle": "{0} アップデート",
@@ -4634,12 +4528,11 @@
       },
       "Help": {
         "Title": "DLL & FSL 情報",
-        "DllSteps": "1. [ダウンロード] をクリック\n2. ダウンロード完了まで待機\n3. ファイルは '%LOCALAPPDATA%/YMU/dll' フォルダにあります\n\nファイルが削除される場合は、アンチウイルスの除外設定に追加するか\n一時的に無効にしてください。",
+        "DllSteps": "1. [ダウンロード] をクリック\n2. ダウンロード完了まで待機\n3. ファイルは '%LOCALAPPDATA%/YMU/dll' フォルダにあります\n\nアンチウイルスがファイルを削除する場合は、このファイルだけを\n除外設定に追加してください。アンチウイルスは有効のままにしてください。",
         "FslSteps": "1. FSLをダウンロード（「リスク」ページにリンクあり）\n2. GTA Vのインストールフォルダを開く\n3. WINMM.dllをフォルダに入れる\n   （ファイル名は必ず 'WINMM.dll' である必要あり）\n4. BattlEyeをRockstar Games Launcherで無効にする\n5. 完了！"
       },
       "Tooltip": {
         "Help": "DLLとFSLのインストールヘルプを表示",
-        "Channel": "ダウンロードするYimMenuのバージョンを選択",
         "ActiveChannel": "有効なエディション — サイドバーの Legacy/Enhanced スイッチで切り替えます"
       },
       "Dialog": {
@@ -4649,7 +4542,11 @@
       },
       "Error": {
         "RateLimited": "GitHub API のレート制限に達しました。{0} 分後に再試行してください。",
-        "FileLocked": "YimMenu.dll は現在 GTA V または別のプロセスによって使用されています。GTA V を終了して再試行してください。"
+        "FileLocked": "YimMenu.dll は現在 GTA V または別のプロセスによって使用されています。GTA V を終了して再試行してください。",
+        "RateLimitedGeneric": "GitHub API のレート制限に達しました。しばらくしてから再試行してください。",
+        "SecurityError": "セキュリティ検証に失敗しました: {0}",
+        "NetworkError": "GitHub への接続中にネットワークエラーが発生しました。インターネット接続を確認して再試行してください。",
+        "InvalidResponse": "GitHub から無効な応答を受信しました。しばらくしてから再試行してください。"
       }
     },
     "Inject": {
@@ -4684,8 +4581,6 @@
         "NoDll": "まずダウンロードページで {0} DLL をダウンロードしてください。"
       },
       "Error": {
-        "NoDllSelected": "エラー: インジェクトするDLLが選択されていないか、見つかりません。",
-        "ProcessLost": "インジェクト前にGTA V プロセスが消失しました。",
         "InjectionFailed": "インジェクト失敗。詳細はログを確認してください。",
         "NoRockstarPath": "Rockstar Gamesのインストールパスが見つかりません。",
         "NoExeFound": "'{0}' に実行ファイルが見つかりません",
@@ -4699,7 +4594,7 @@
         "ModuleNotFoundTitle": "Injection Failed",
         "ModuleNotFound": "GTA V could not load the YimMenu DLL — it may be incomplete or missing a dependency.\nRe-download it on the Download page. If it keeps failing, install the latest Microsoft Visual C++ Redistributable (x64).",
         "DllMissingTitle": "DLL Not Found",
-        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exclusion, then re-download it on the Download page.",
+        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exception for this file only, then re-download it on the Download page.",
         "NotADllTitle": "Not a Valid DLL",
         "NotADll": "The selected file isn't a valid Windows DLL.\nPick the correct YimMenu DLL, or use YMU's built-in download to get the right one.",
         "BadArchTitle": "Incompatible DLL",
@@ -4716,6 +4611,10 @@
         "Warn": "BattlEye がアクティブです。実行中にインジェクトするとアカウントが停止される可能性があり、大半は失敗します。\n\nこれは完全にあなた自身の判断と自己責任で行われます。まずランチャーで BattlEye を無効にすることを強くお勧めします。",
         "Proceed": "それでもインジェクト",
         "Learn": "無効化の手順"
+      },
+      "DllChanged": {
+        "Title": "DLLが変更されています",
+        "Warn": "メニューDLLは、YMUがダウンロードしたファイルではなくなっています。破損しているか、別のプログラムによって置き換えられた可能性があります。\n\n自分で置き換えていない場合は、もう一度ダウンロードしてください。"
       }
     },
     "Settings": {
@@ -4723,7 +4622,6 @@
         "Appearance": "外観",
         "Injection": "インジェクト",
         "Lua": "Lua 設定",
-        "Other": "その他",
         "Paths": "カスタムパス",
         "Maintenance": "メンテナンス"
       },
@@ -4754,11 +4652,7 @@
           "DisableAll": "すべてのスクリプトを一度に無効化（セーフモード）",
           "EnableAll": "無効化されたすべてのスクリプトを再度有効化"
         },
-        "NoScriptsDir": "{0} フォルダーがまだ見つかりません。\n一度インジェクトして作成してください。",
-        "Btn": {
-          "DisableAll": "すべて無効化",
-          "EnableAll": "すべて有効化"
-        }
+        "NoScriptsDir": "{0} フォルダーがまだ見つかりません。\n一度インジェクトして作成してください。"
       },
       "Other": {
         "DebugConsole": "外部デバッグコンソールを有効化",
@@ -4822,7 +4716,8 @@
         "LuaSafeModeDisabled": "{0} 個のスクリプトを再度有効化しました。",
         "SettingWriteFailed": "Failed to save setting to settings.json.",
         "FileMissing": "File does not exist yet:\n{0}",
-        "OpenFolderFailed": "Could not open folder:\n{0}"
+        "OpenFolderFailed": "Could not open folder:\n{0}",
+        "LuaMoveFailed": "スクリプトを移動できませんでした:\n{0}"
       },
       "Paths": {
         "AutoDetect": "自動検出",
@@ -4864,7 +4759,6 @@
       "TabCredits": "クレジット",
       "BtnWebsite": "ウェブサイト",
       "BtnGitHub": "GitHub",
-      "BtnClose": "閉じる",
       "BtnOpenOnline": "Open Online",
       "BtnLabel": "YMU について",
       "Tooltip": "プロジェクト情報、依存関係、オープンソースライセンスを表示します",
@@ -4887,16 +4781,10 @@
       "CreditsTestDesc": "Special thanks to all community members and beta testers who tested pre-release builds, verified bug fixes, and suggested improvements across game updates."
     },
     "Context": {
-      "Undo": "元に戻す",
-      "Redo": "やり直し",
       "Cut": "切り取り",
       "Copy": "コピー",
       "Paste": "貼り付け",
-      "Delete": "削除",
-      "SelectAll": "すべて選択",
-      "Browse": "参照...",
-      "OpenExplorer": "エクスプローラーで表示",
-      "Clear": "クリア"
+      "OpenExplorer": "エクスプローラーで表示"
     }
   },
   "ko_KR": {
@@ -4910,8 +4798,7 @@
       "Inject": "인젝트",
       "Settings": "설정",
       "Tooltip": {
-        "Risks": "중요한 경고와 정보를 표시합니다",
-        "ProjectPage": "브라우저에서 YMU 프로젝트 페이지를 엽니다"
+        "Risks": "중요한 경고와 정보를 표시합니다"
       },
       "Mode": {
         "Legacy": "Legacy",
@@ -4923,7 +4810,6 @@
     "Common": {
       "Error": "오류",
       "Info": "정보",
-      "UnexpectedError": "예기치 않은 오류가 발생했습니다",
       "Restart": "지금 재시작",
       "Yes": "예",
       "No": "아니요",
@@ -4976,7 +4862,7 @@
         "NewVersion": "새 버전을 다운로드할 준비가 되었습니다.",
         "CheckFailed": "업데이트 확인에 실패했습니다",
         "SuccessTitle": "다운로드 완료",
-        "SuccessMsg": "DLL 다운로드 및 검증에 성공했습니다!",
+        "SuccessMsg": "DLL을 다운로드했습니다. 체크섬이 GitHub의 값과 일치합니다.",
         "FailedTitle": "다운로드 실패",
         "FailedMsg": "검증에 실패했습니다. 로그를 확인해 주세요.",
         "UpdateTitle": "{0} 업데이트",
@@ -4984,12 +4870,11 @@
       },
       "Help": {
         "Title": "DLL 및 FSL 정보",
-        "DllSteps": "1. [다운로드]를 클릭하세요\n2. 다운로드가 끝날 때까지 기다리세요\n3. 파일은 '%LOCALAPPDATA%/YMU/dll' 폴더에 있습니다\n\n파일이 삭제되는 경우, 백신 프로그램에서\n예외 처리를 추가하거나 일시적으로 비활성화하세요.",
+        "DllSteps": "1. [다운로드]를 클릭하세요\n2. 다운로드가 끝날 때까지 기다리세요\n3. 파일은 '%LOCALAPPDATA%/YMU/dll' 폴더에 있습니다\n\n백신 프로그램이 파일을 삭제하는 경우, 이 파일에 대해서만\n예외를 추가하세요. 백신 프로그램은 켜 두세요.",
         "FslSteps": "1. FSL 다운로드 (위험 페이지에 링크 있음)\n2. GTA V 폴더 열기\n3. 해당 폴더에 WINMM.dll 넣기\n   (파일 이름은 정확히 'WINMM.dll'이어야 합니다)\n4. Rockstar Games Launcher에서 BattlEye 비활성화\n5. 완료!"
       },
       "Tooltip": {
         "Help": "DLL 및 FSL 설치 도움말을 표시합니다",
-        "Channel": "다운로드할 YimMenu 버전을 선택합니다",
         "ActiveChannel": "현재 사용 중인 에디션 — 사이드바의 Legacy/Enhanced 스위치로 변경할 수 있습니다"
       },
       "Dialog": {
@@ -4999,7 +4884,11 @@
       },
       "Error": {
         "RateLimited": "GitHub API 요청 한도에 도달했습니다. {0}분 후에 다시 시도해 주세요.",
-        "FileLocked": "YimMenu.dll이(가) 현재 GTA V 또는 다른 프로세스에서 사용 중입니다. GTA V를 종료하고 다시 시도해 주세요."
+        "FileLocked": "YimMenu.dll이(가) 현재 GTA V 또는 다른 프로세스에서 사용 중입니다. GTA V를 종료하고 다시 시도해 주세요.",
+        "RateLimitedGeneric": "GitHub API 요청 한도에 도달했습니다. 잠시 후 다시 시도해 주세요.",
+        "SecurityError": "보안 검증에 실패했습니다: {0}",
+        "NetworkError": "GitHub에 연결하는 중 네트워크 오류가 발생했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+        "InvalidResponse": "GitHub에서 잘못된 응답을 받았습니다. 잠시 후 다시 시도해 주세요."
       }
     },
     "Inject": {
@@ -5034,8 +4923,6 @@
         "NoDll": "먼저 다운로드 페이지에서 {0} DLL을 다운로드하세요."
       },
       "Error": {
-        "NoDllSelected": "오류: 인젝트할 DLL이 선택되지 않았거나 찾을 수 없습니다.",
-        "ProcessLost": "인젝트 전에 GTA V 프로세스가 사라졌습니다.",
         "InjectionFailed": "인젝트에 실패했습니다. 자세한 내용은 로그를 확인하세요.",
         "NoRockstarPath": "Rockstar Games 설치 경로를 찾을 수 없습니다.",
         "CustomPathInvalid": "사용자 지정 GTA V 경로가 설정되지 않았거나 더 이상 존재하지 않습니다.\n설정 페이지에서 다시 설정해 주세요.",
@@ -5049,7 +4936,7 @@
         "ModuleNotFoundTitle": "Injection Failed",
         "ModuleNotFound": "GTA V could not load the YimMenu DLL — it may be incomplete or missing a dependency.\nRe-download it on the Download page. If it keeps failing, install the latest Microsoft Visual C++ Redistributable (x64).",
         "DllMissingTitle": "DLL Not Found",
-        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exclusion, then re-download it on the Download page.",
+        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exception for this file only, then re-download it on the Download page.",
         "NotADllTitle": "Not a Valid DLL",
         "NotADll": "The selected file isn't a valid Windows DLL.\nPick the correct YimMenu DLL, or use YMU's built-in download to get the right one.",
         "BadArchTitle": "Incompatible DLL",
@@ -5066,6 +4953,10 @@
         "Warn": "BattlEye가 활성화되어 있습니다. 실행 중 인젝트하면 계정이 정지될 수 있으며 대부분 실패합니다.\n\n이는 전적으로 귀하의 결정이며 본인의 책임입니다 — 먼저 런처에서 BattlEye를 비활성화하는 것을 강력히 권장합니다.",
         "Proceed": "그래도 인젝트",
         "Learn": "비활성화 방법"
+      },
+      "DllChanged": {
+        "Title": "DLL이 변경됨",
+        "Warn": "메뉴 DLL이 더 이상 YMU가 다운로드한 파일이 아닙니다. 손상되었거나 다른 프로그램이 교체했을 수 있습니다.\n\n직접 교체하지 않았다면 다시 다운로드하세요."
       }
     },
     "Settings": {
@@ -5073,7 +4964,6 @@
         "Appearance": "외관",
         "Injection": "인젝트",
         "Lua": "Lua 설정",
-        "Other": "기타",
         "Paths": "사용자 지정 경로",
         "Maintenance": "유지 관리"
       },
@@ -5104,11 +4994,7 @@
           "DisableAll": "모든 스크립트를 한 번에 비활성화 (안전 모드)",
           "EnableAll": "비활성화된 모든 스크립트를 다시 활성화"
         },
-        "NoScriptsDir": "{0} 폴더를 아직 찾을 수 없습니다.\n한 번 인젝트하여 실행하면 생성됩니다.",
-        "Btn": {
-          "DisableAll": "모두 비활성화",
-          "EnableAll": "모두 활성화"
-        }
+        "NoScriptsDir": "{0} 폴더를 아직 찾을 수 없습니다.\n한 번 인젝트하여 실행하면 생성됩니다."
       },
       "Other": {
         "DebugConsole": "외부 디버그 콘솔 활성화",
@@ -5172,7 +5058,8 @@
         "LuaSafeModeDisabled": "{0}개의 스크립트가 다시 활성화되었습니다.",
         "SettingWriteFailed": "Failed to save setting to settings.json.",
         "FileMissing": "File does not exist yet:\n{0}",
-        "OpenFolderFailed": "Could not open folder:\n{0}"
+        "OpenFolderFailed": "Could not open folder:\n{0}",
+        "LuaMoveFailed": "스크립트를 이동할 수 없습니다:\n{0}"
       },
       "Paths": {
         "GtaDir": "GTA V 설치 폴더",
@@ -5214,7 +5101,6 @@
       "TabCredits": "크레딧",
       "BtnWebsite": "웹사이트",
       "BtnGitHub": "GitHub",
-      "BtnClose": "닫기",
       "BtnOpenOnline": "Open Online",
       "BtnLabel": "YMU 정보",
       "Tooltip": "프로젝트 정보, 종속성 및 오픈 소스 라이선스를 확인합니다",
@@ -5237,16 +5123,10 @@
       "CreditsTestDesc": "Special thanks to all community members and beta testers who tested pre-release builds, verified bug fixes, and suggested improvements across game updates."
     },
     "Context": {
-      "Undo": "실행 취소",
-      "Redo": "다시 실행",
       "Cut": "잘라내기",
       "Copy": "복사",
       "Paste": "붙여넣기",
-      "Delete": "삭제",
-      "SelectAll": "모두 선택",
-      "Browse": "찾아보기...",
-      "OpenExplorer": "파일 탐색기에서 표시",
-      "Clear": "지우기"
+      "OpenExplorer": "파일 탐색기에서 표시"
     }
   },
   "ar_SA": {
@@ -5260,8 +5140,7 @@
       "Inject": "الحقن",
       "Settings": "الإعدادات",
       "Tooltip": {
-        "Risks": "عرض التحذيرات والمعلومات الهامة",
-        "ProjectPage": "فتح صفحة مشروع YMU في المتصفح"
+        "Risks": "عرض التحذيرات والمعلومات الهامة"
       },
       "Mode": {
         "Legacy": "Legacy",
@@ -5273,7 +5152,6 @@
     "Common": {
       "Error": "خطأ",
       "Info": "معلومات",
-      "UnexpectedError": "حدث خطأ غير متوقع",
       "Restart": "إعادة التشغيل الآن",
       "Yes": "نعم",
       "No": "لا",
@@ -5326,7 +5204,7 @@
         "NewVersion": "إصدار جديد جاهز للتحميل.",
         "CheckFailed": "فشل التحقق من التحديثات",
         "SuccessTitle": "اكتمل التحميل",
-        "SuccessMsg": "تم تحميل ملف الـ DLL والتحقق منه بنجاح!",
+        "SuccessMsg": "تم تحميل ملف الـ DLL. المجموع الاختباري مطابق للموجود على GitHub.",
         "FailedTitle": "فشل التحميل",
         "FailedMsg": "فشل التحقق من الملف. يرجى مراجعة السجلات.",
         "UpdateTitle": "تحديث {0}",
@@ -5334,12 +5212,11 @@
       },
       "Help": {
         "Title": "معلومات DLL و FSL",
-        "DllSteps": "1. اضغط على [تحميل]\n2. انتظر حتى يكتمل التحميل\n3. ستجد الملف في المجلد '%LOCALAPPDATA%/YMU/dll'\n\nإذا تم حذف الملف، أضف استثناءً\nفي برنامج مكافحة الفيروسات أو قم بتعطيله مؤقتًا.",
+        "DllSteps": "1. اضغط على [تحميل]\n2. انتظر حتى يكتمل التحميل\n3. ستجد الملف في المجلد '%LOCALAPPDATA%/YMU/dll'\n\nإذا حذف برنامج مكافحة الفيروسات الملف، فأضف استثناءً\nلهذا الملف فقط. أبقِ برنامج مكافحة الفيروسات مفعّلًا.",
         "FslSteps": "1. حمّل FSL (الرابط موجود في تبويب المخاطر)\n2. افتح مجلد تثبيت لعبة GTA V\n3. ضع ملف WINMM.dll داخل المجلد\n   (يجب أن يكون اسم الملف 'WINMM.dll' بالضبط)\n4. عطّل BattlEye في Rockstar Games Launcher\n5. تم!"
       },
       "Tooltip": {
         "Help": "عرض تعليمات تثبيت DLL و FSL",
-        "Channel": "اختر إصدار YimMenu المراد تحميله",
         "ActiveChannel": "الإصدار النشط — يمكنك تغييره عبر مفتاح Legacy/Enhanced في الشريط الجانبي"
       },
       "Dialog": {
@@ -5349,7 +5226,11 @@
       },
       "Error": {
         "RateLimited": "تم الوصول إلى الحد الأقصى لطلبات GitHub API. يرجى المحاولة مجددًا بعد {0} دقيقة.",
-        "FileLocked": "ملف YimMenu.dll قيد الاستخدام حاليًا بواسطة GTA V أو عملية أخرى. يرجى إغلاق اللعبة والمحاولة مرة أخرى."
+        "FileLocked": "ملف YimMenu.dll قيد الاستخدام حاليًا بواسطة GTA V أو عملية أخرى. يرجى إغلاق اللعبة والمحاولة مرة أخرى.",
+        "RateLimitedGeneric": "تم الوصول إلى الحد الأقصى لطلبات GitHub API. يرجى المحاولة مجددًا لاحقًا.",
+        "SecurityError": "فشل التحقق الأمني: {0}",
+        "NetworkError": "حدث خطأ في الشبكة أثناء الاتصال بـ GitHub. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى.",
+        "InvalidResponse": "تم استلام استجابة غير صالحة من GitHub. يرجى المحاولة مجددًا لاحقًا."
       }
     },
     "Inject": {
@@ -5384,8 +5265,6 @@
         "NoDll": "قم بتنزيل ملف الـ DLL الخاص بـ {0} من تبويب التحميل أولاً."
       },
       "Error": {
-        "NoDllSelected": "خطأ: لم يتم اختيار أو العثور على ملف DLL للحقن.",
-        "ProcessLost": "أغلقت عملية GTA V قبل إجراء الحقن.",
         "InjectionFailed": "فشل الحقن. يرجى مراجعة السجلات (Logs) للتفاصيل.",
         "NoRockstarPath": "تعذر العثور على مسار تثبيت Rockstar Games.",
         "CustomPathInvalid": "المسار المخصص لـ GTA V غير محدد أو لم يعد موجودًا.\nيرجى تحديده مجددًا من تبويب الإعدادات.",
@@ -5399,7 +5278,7 @@
         "ModuleNotFoundTitle": "Injection Failed",
         "ModuleNotFound": "GTA V could not load the YimMenu DLL — it may be incomplete or missing a dependency.\nRe-download it on the Download page. If it keeps failing, install the latest Microsoft Visual C++ Redistributable (x64).",
         "DllMissingTitle": "DLL Not Found",
-        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exclusion, then re-download it on the Download page.",
+        "DllMissing": "The menu DLL wasn't found on disk.\nYour antivirus may have quarantined it — YimMenu is often flagged. Add an exception for this file only, then re-download it on the Download page.",
         "NotADllTitle": "Not a Valid DLL",
         "NotADll": "The selected file isn't a valid Windows DLL.\nPick the correct YimMenu DLL, or use YMU's built-in download to get the right one.",
         "BadArchTitle": "Incompatible DLL",
@@ -5416,6 +5295,10 @@
         "Warn": "نظام الحماية BattlEye نشط حاليًا. الحقن أثناء تشغيله قد يؤدي لحظر حسابك وغالبًا ما يفشل تمامًا.\n\nالمتابعة على مسؤوليتك الشخصية بالكامل — نوصي بشدة بتعطيل BattlEye في المشغل أولاً.",
         "Proceed": "حقن على أي حال",
         "Learn": "طريقة التعطيل"
+      },
+      "DllChanged": {
+        "Title": "تم تغيير ملف DLL",
+        "Warn": "لم يعد ملف DLL الخاص بالقائمة هو الملف الذي نزّله YMU. ربما تعرّض للتلف أو استبدله برنامج آخر.\n\nإذا لم تستبدله بنفسك، فأعد تنزيله."
       }
     },
     "Settings": {
@@ -5424,7 +5307,6 @@
         "Injection": "الحقن",
         "Lua": "إعدادات Lua",
         "Maintenance": "الصيانة",
-        "Other": "أخرى",
         "Paths": "المسارات المخصصة"
       },
       "Inject": {
@@ -5446,10 +5328,6 @@
         "AutoReload": "إعادة تحميل تلقائية للسكربتات المعدلة",
         "ListDisabled": "معطل",
         "ListEnabled": "مفعل",
-        "Btn": {
-          "DisableAll": "تعطيل الكل",
-          "EnableAll": "تفعيل الكل"
-        },
         "Tooltip": {
           "AutoReload": "تطبيق التعديلات تلقائيًا فور حفظ ملفات سكربتات Lua",
           "Enable": "تفعيل السكربتات المحددة",
@@ -5522,7 +5400,8 @@
         "LuaSafeModeDisabled": "تمت إعادة تفعيل {0} سكربت.",
         "SettingWriteFailed": "Failed to save setting to settings.json.",
         "FileMissing": "File does not exist yet:\n{0}",
-        "OpenFolderFailed": "Could not open folder:\n{0}"
+        "OpenFolderFailed": "Could not open folder:\n{0}",
+        "LuaMoveFailed": "تعذر نقل البرنامج النصي:\n{0}"
       },
       "Notice": {
         "LegacyOnly": "متاح فقط في YimMenu Legacy"
@@ -5564,7 +5443,6 @@
       "TabCredits": "شكر وتقدير",
       "BtnWebsite": "الموقع الإلكتروني",
       "BtnGitHub": "GitHub",
-      "BtnClose": "إغلاق",
       "BtnOpenOnline": "Open Online",
       "BtnLabel": "حول YMU",
       "Tooltip": "عرض معلومات المشروع والتبعيات وتراخيص المصدر المفتوح",
@@ -5587,16 +5465,10 @@
       "CreditsTestDesc": "Special thanks to all community members and beta testers who tested pre-release builds, verified bug fixes, and suggested improvements across game updates."
     },
     "Context": {
-      "Undo": "تراجع",
-      "Redo": "إعادة",
       "Cut": "قص",
       "Copy": "نسخ",
       "Paste": "لصق",
-      "Delete": "حذف",
-      "SelectAll": "تحديد الكل",
-      "Browse": "استعراض...",
-      "OpenExplorer": "إظهار في مستكشف الملفات",
-      "Clear": "مسح"
+      "OpenExplorer": "إظهار في مستكشف الملفات"
     }
   }
 }
