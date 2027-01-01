@@ -8,7 +8,12 @@
       DL_CACHE: "ymu_github_dl_data",
       SCROLL: "ymu_scroll_pos_restore",
     },
-    CONFIG_GITHUB = { USER: "NiiV3AU", REPO: "YMU", CACHE_MINUTES: 5 },
+    CONFIG_GITHUB = {
+      USER: "NiiV3AU",
+      REPO: "YMU",
+      ASSET: "YMU.exe",
+      CACHE_MINUTES: 5,
+    },
     CONFIG_SELECTORS = {
       THEME_BTN: "#theme-toggle-btn",
       ANIM_BTN: "#animation-toggle-btn",
@@ -173,7 +178,7 @@
         const showFallback = () => {
             (textEl && (textEl.style.display = "none"),
               badgeEl &&
-                ((badgeEl.src = `https://badgen.net/github/assets-dl/${CONFIG_GITHUB.USER}/${CONFIG_GITHUB.REPO}?label=&labelColor=black&color=black&cache=300`),
+                ((badgeEl.src = `https://img.shields.io/github/downloads/${CONFIG_GITHUB.USER}/${CONFIG_GITHUB.REPO}/${CONFIG_GITHUB.ASSET}?label=&color=black`),
                 (badgeEl.style.display = "inline")));
           },
           cached = sessionStorage.getItem(CONFIG_KEYS.DL_CACHE);
@@ -192,10 +197,14 @@
           );
           if (!res.ok) throw new Error("API Error");
           const releases = await res.json();
+          const asset = CONFIG_GITHUB.ASSET.toLowerCase();
           let total = 0;
           Array.isArray(releases) &&
             (releases.forEach((r) => {
-              r.assets && r.assets.forEach((a) => (total += a.download_count));
+              r.assets &&
+                r.assets.forEach((a) => {
+                  a.name.toLowerCase() === asset && (total += a.download_count);
+                });
             }),
             (textEl.textContent = total.toLocaleString()),
             (textEl.style.display = "inline"),
